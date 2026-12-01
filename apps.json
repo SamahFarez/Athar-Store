@@ -1,8 +1,95 @@
 {
   "store": {
-    "versionCode": 0,
+    "versionCode": 2,
     "package": "com.athar.app",
-    "apk": ""
+    "apk": "https://github.com/SamahFarez/Athar-Store/releases/latest/download/athar.apk"
   },
-  "apps": []
+  "apps": [
+    {
+      "id": "muddakir",
+      "name": "Muddakir",
+      "nameAr": "مُدَّكِر",
+      "cat": "quran",
+      "c1": "#8A5CDB",
+      "c2": "#F4A9C8",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=12",
+      "tagline": {
+        "en": "Memorize the Quran, revise it, and remember Allah",
+        "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
+        "ar": "احفظ القرآن وراجعه واذكر الله"
+      },
+      "desc": {
+        "en": "Track your Quran memorization with a heart that fills with light and 114 surahs to colour in. Listen and repeat after your favourite reciter with the mushaf page and tafsir, revise with a daily plan, and keep authentic adhkar with gentle reminders.",
+        "fr": "Suivez votre mémorisation du Coran avec un cœur qui se remplit de lumière et 114 sourates à colorier. Écoutez et répétez après votre récitant préféré avec la page du mushaf et le tafsir, révisez avec un plan quotidien, et gardez des adhkar authentiques avec de doux rappels.",
+        "ar": "تابع حفظك للقرآن بقلب يمتلئ نورًا و١١٤ سورة تلوّنها. استمع وردّد خلف قارئك المفضل مع صفحة المصحف والتفسير، وراجع بخطة يومية، وحافظ على الأذكار الصحيحة مع تذكيرات لطيفة."
+      },
+      "changes": {
+        "en": [
+          "New name and icon: Muddakir",
+          "Welcome screens, My hifz page with surahs and juz, notification bell",
+          "Full adhkar in Hisn al-Muslim order, tafsir and word meanings while listening"
+        ],
+        "fr": [
+          "Nouveau nom et nouvelle icône : Muddakir",
+          "Écrans d'accueil, page Mon hifz avec sourates et juz, cloche de notifications",
+          "Adhkar complets dans l'ordre de Hisn al-Muslim, tafsir et sens des mots pendant l'écoute"
+        ],
+        "ar": [
+          "اسم وأيقونة جديدان: مُدَّكِر",
+          "شاشات ترحيب، وصفحة حفظي بالسور والأجزاء، وجرس الإشعارات",
+          "الأذكار كاملة بترتيب حصن المسلم، والتفسير ومعاني الكلمات أثناء الاستماع"
+        ]
+      },
+      "version": "1.0",
+      "versionCode": 12,
+      "size": 5,
+      "updated": "2026-12-01",
+      "package": "com.hifzjourney.app",
+      "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Quran-Journey.apk"
+    },
+    {
+      "id": "wird",
+      "name": "Wird",
+      "nameAr": "وِرْد",
+      "cat": "quran",
+      "c1": "#4E6B57",
+      "c2": "#B0825A",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Wird-Duaa/main/athar-icon.png?v=3",
+      "tagline": {
+        "en": "Your daily adhkar and duas after each prayer",
+        "fr": "Tes adhkar et duas après chaque prière",
+        "ar": "أذكارك وأدعيتك بعد كل صلاة"
+      },
+      "desc": {
+        "en": "Each prayer covers one side of your life: adhkar, morning and evening adhkar, and your own duas, with a streak to stay consistent. Includes Jawami' al-Dua, times of istijaba, prayers for loved ones, and reminders based on your city's prayer times.",
+        "fr": "Chaque prière couvre un domaine de ta vie : adhkar, adhkar du matin et du soir, et tes propres duas, avec une série pour rester régulier. Avec Jawami' al-Dua, les moments d'istijaba, les duas pour tes proches et des rappels selon les horaires de ta ville.",
+        "ar": "لكل صلاة جانب من حياتك: الأذكار وأذكار الصباح والمساء وأدعيتك الخاصة، مع سلسلة تعينك على المداومة. فيه جوامع الدعاء وأوقات الإجابة والدعاء للأحبة، وتذكيرات حسب مواقيت مدينتك."
+      },
+      "changes": {
+        "en": [
+          "Prayer times calculated for your city, no internet needed",
+          "Short, calm notifications with the Wird logo",
+          "26 Jawami' al-Dua and a Short / Full switch"
+        ],
+        "fr": [
+          "Horaires de prière calculés pour ta ville, sans internet",
+          "Notifications courtes et discrètes avec le logo Wird",
+          "26 Jawami' al-Dua et un choix Court / Complet"
+        ],
+        "ar": [
+          "مواقيت الصلاة محسوبة لمدينتك دون إنترنت",
+          "إشعارات قصيرة وهادئة بشعار ورد",
+          "٢٦ من جوامع الدعاء مع خيار مختصر / كامل"
+        ]
+      },
+      "version": "1.1",
+      "versionCode": 3,
+      "size": 5,
+      "updated": "2026-12-01",
+      "package": "com.wirddaily.app",
+      "apk": "https://github.com/SamahFarez/Wird-Duaa/releases/latest/download/Wird-Duaa.apk"
+    }
+  ]
 }
