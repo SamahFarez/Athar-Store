@@ -1,0 +1,14 @@
+{
+  "appId": "com.athar.app",
+  "appName": "Athar",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#082B30"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notify",
+      "iconColor": "#2A9D7A"
+    }
+  }
+}

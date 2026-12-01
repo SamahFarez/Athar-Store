@@ -1,0 +1,13 @@
+{
+  "name": "athar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Athar (أثر) – app store for my apps",
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0",
+    "@capacitor/share": "^7.0.0"
+  }
+}

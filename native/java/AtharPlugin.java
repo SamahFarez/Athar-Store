@@ -1,0 +1,209 @@
+package com.athar.app;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.Settings;
+import androidx.core.content.FileProvider;
+import com.getcapacitor.JSArray;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+@CapacitorPlugin(name = "Athar")
+public class AtharPlugin extends Plugin {
+
+    @Override
+    public void load() {
+        try {
+            AtharWorker.schedule(getContext());
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** Has the user allowed Athar to install apps? */
+    @PluginMethod
+    public void canInstall(PluginCall call) {
+        boolean ok = Build.VERSION.SDK_INT < 26 || getContext().getPackageManager().canRequestPackageInstalls();
+        JSObject r = new JSObject();
+        r.put("granted", ok);
+        call.resolve(r);
+    }
+
+    /** Opens the "Install unknown apps" switch for Athar (asked only once). */
+    @PluginMethod
+    public void openInstallSettings(PluginCall call) {
+        try {
+            Intent i;
+            if (Build.VERSION.SDK_INT >= 26) {
+                i = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getContext().getPackageName()));
+            } else {
+                i = new Intent(Settings.ACTION_SECURITY_SETTINGS);
+            }
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject(String.valueOf(e.getMessage()));
+        }
+    }
+
+    /** Which of these packages are installed, and with which versionCode. */
+    @PluginMethod
+    public void getInstalled(PluginCall call) {
+        JSObject out = new JSObject();
+        PackageManager pm = getContext().getPackageManager();
+        JSArray pkgs = call.getArray("packages");
+        if (pkgs != null) {
+            for (int k = 0; k < pkgs.length(); k++) {
+                String p = pkgs.optString(k, "");
+                if (p.isEmpty()) continue;
+                try {
+                    PackageInfo pi = pm.getPackageInfo(p, 0);
+                    long vc = Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
+                    out.put(p, vc);
+                } catch (PackageManager.NameNotFoundException ignored) {
+                    // not installed
+                }
+            }
+        }
+        JSObject r = new JSObject();
+        r.put("apps", out);
+        call.resolve(r);
+    }
+
+    /** Downloads the APK inside Athar, then opens Android's installer. */
+    @PluginMethod
+    public void install(final PluginCall call) {
+        final String url = call.getString("url", "");
+        final String name = call.getString("name", "app");
+        if (url == null || !url.startsWith("https://")) {
+            call.reject("bad url");
+            return;
+        }
+        new Thread(() -> {
+            HttpURLConnection c = null;
+            try {
+                File dir = new File(getContext().getCacheDir(), "apks");
+                if (!dir.exists()) dir.mkdirs();
+                File[] old = dir.listFiles();
+                if (old != null) for (File f : old) f.delete();
+                File out = new File(dir, name.replaceAll("[^a-zA-Z0-9._-]", "_") + ".apk");
+
+                URL u = new URL(url);
+                int redirects = 0;
+                while (true) {
+                    c = (HttpURLConnection) u.openConnection();
+                    c.setInstanceFollowRedirects(false);
+                    c.setConnectTimeout(20000);
+                    c.setReadTimeout(30000);
+                    c.setRequestProperty("User-Agent", "Athar");
+                    int code = c.getResponseCode();
+                    if (code >= 300 && code < 400 && redirects < 8) {
+                        String loc = c.getHeaderField("Location");
+                        c.disconnect();
+                        if (loc == null) throw new Exception("redirect without location");
+                        u = new URL(u, loc);
+                        redirects++;
+                        continue;
+                    }
+                    if (code != 200) throw new Exception("HTTP " + code);
+                    break;
+                }
+
+                int total = c.getContentLength();
+                InputStream in = c.getInputStream();
+                FileOutputStream fo = new FileOutputStream(out);
+                byte[] buf = new byte[65536];
+                long done = 0;
+                int n;
+                int last = -1;
+                while ((n = in.read(buf)) != -1) {
+                    fo.write(buf, 0, n);
+                    done += n;
+                    if (total > 0) {
+                        int pct = (int) (done * 100 / total);
+                        if (pct != last) {
+                            last = pct;
+                            JSObject ev = new JSObject();
+                            ev.put("pct", pct);
+                            notifyListeners("progress", ev);
+                        }
+                    }
+                }
+                fo.close();
+                in.close();
+
+                Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", out);
+                Intent i = new Intent(Intent.ACTION_VIEW);
+                i.setDataAndType(uri, "application/vnd.android.package-archive");
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(i);
+                call.resolve();
+            } catch (Exception e) {
+                call.reject(String.valueOf(e.getMessage()));
+            } finally {
+                if (c != null) c.disconnect();
+            }
+        }).start();
+    }
+
+    /** Opens an installed app. */
+    @PluginMethod
+    public void open(PluginCall call) {
+        String p = call.getString("package", "");
+        Intent i = getContext().getPackageManager().getLaunchIntentForPackage(p);
+        if (i == null) {
+            call.reject("not installed");
+            return;
+        }
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        getContext().startActivity(i);
+        call.resolve();
+    }
+
+    /** Asks Android to uninstall an app (Android shows its own confirmation). */
+    @PluginMethod
+    public void uninstall(PluginCall call) {
+        try {
+            String p = call.getString("package", "");
+            Intent i = new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + p));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject(String.valueOf(e.getMessage()));
+        }
+    }
+
+    /** Settings for the background check (list address, texts, what was already seen). */
+    @PluginMethod
+    public void sync(PluginCall call) {
+        SharedPreferences.Editor ed = getContext().getSharedPreferences("athar", Context.MODE_PRIVATE).edit();
+        ed.putString("url", call.getString("url", ""));
+        Boolean en = call.getBoolean("enabled", true);
+        ed.putBoolean("enabled", en == null || en);
+        ed.putString("title", call.getString("title", "Athar"));
+        ed.putString("tNew", call.getString("tNew", "New app: {name}"));
+        ed.putString("tNews", call.getString("tNews", "{n} new apps"));
+        ed.putString("tUpd", call.getString("tUpd", "Update available: {name}"));
+        ed.putString("tStore", call.getString("tStore", "New version of Athar"));
+        JSArray seen = call.getArray("seen");
+        ed.putString("seen", seen == null ? "[]" : seen.toString());
+        JSObject told = call.getObject("told");
+        ed.putString("told", told == null ? "{}" : told.toString());
+        ed.apply();
+        call.resolve();
+    }
+}
