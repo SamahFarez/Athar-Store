@@ -223,6 +223,8 @@ const OWNER = '__OWNER__', REPO = '__REPO__', BUILD = '__BUILD__';
 const LIVE = !OWNER.startsWith('__');            // false = preview
 const GH = LIVE ? OWNER : 'YOUR-GITHUB-NAME', RP = LIVE ? REPO : 'athar-store';
 const CATALOG_URL = 'https://raw.githubusercontent.com/' + GH + '/' + RP + '/main/apps.json';
+// Always-fresh copy of the same file (the address above can serve an old copy for several minutes)
+const CATALOG_API = 'https://api.github.com/repos/' + GH + '/' + RP + '/contents/apps.json?ref=main';
 const STORE_VERSION = parseInt(BUILD, 10) || 1;  // versionCode of this Athar build
 /* Built-in list: sample apps in the preview only; the real app starts empty and loads the online list */
 const SAMPLE = {
@@ -293,6 +295,7 @@ const T = {
     gTitle:'تثبيت {name}', gSub:'٣ خطوات سريعة، في المرة الأولى فقط', noShow:'لا تُظهر هذا مجددًا', download:'تحميل',
     copied:'تم نسخ الرابط', copyFail:'تعذّر نسخ الرابط', downloading:'جارٍ تحميل {name}… افتحه لتثبيته', allGood:'كل شيء محدّث', guideOn:'سيظهر دليل التثبيت مجددًا', mb:'{n} ميغا', notif:'الإشعارات', notifP:'يصلك إشعار عند صدور تطبيق جديد أو تحديث.', on:'مفعّلة', off:'متوقفة', newApp:'تطبيق جديد: {name}', newApps:'{n} تطبيقات جديدة', newB:'جديد', updNotif:'تحديث متوفر: {name}', tapSee:'اضغط لرؤيته', open:'فتح', uninstall:'إلغاء التثبيت', other:'أخرى', noApps:'لا توجد تطبيقات بعد', noAppsS:'اتصل بالإنترنت لرؤية التطبيقات.', welcome:'مرحبًا بك في أثر', welcomeP:'إذنان سريعان، مرة واحدة فقط:', permInstall:'تثبيت التطبيقات', permInstallP:'يسمح لأثر بتثبيت تطبيقاتك وتحديثها.', permNotifP:'يُعلمك عند صدور تطبيق جديد أو تحديث.', allow:'سماح', allowed:'تم السماح', start:'ابدأ', needInstall:'يحتاج أثر إلى إذنك لتثبيت التطبيقات. اضغط «سماح»، فعّل «السماح من هذا المصدر»، ثم ارجع.', dl:'جارٍ تحميل {name}…', dlFail:'فشل التحميل. تحقّق من الإنترنت وحاول مجددًا.', confirmAndroid:'سيطلب منك أندرويد التأكيد: اضغط «تثبيت».', permRow:'إذن تثبيت التطبيقات', nNew:'تطبيق جديد في أثر: {name} · اضغط لرؤيته', nNews:'{n} تطبيقات جديدة في أثر · اضغط لرؤيتها', nUpd:'تحديث جديد لتطبيق {name} · اضغط لفتح أثر وتثبيته', nStore:'إصدار جديد من أثر جاهز · اضغط لتثبيته'}
 };
+const ATHAR_ICON = 'data:image/jpeg;base64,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';
 const CATS = ['all', 'quran', 'plan', 'money', 'other'];
 const GLYPHS = {
   book:'<path d="M6 8c4-1.5 7-1 10 1v15c-3-2-6-2.5-10-1z" fill="#fff"/><path d="M28 8c-4-1.5-7-1-10 1v15c3-2 6-2.5 10-1z" fill="#fff" opacity=".85"/><path d="M22 6v8l2-1.5 2 1.5V6z" fill="#ffd36b"/>',
@@ -413,17 +416,20 @@ function render(){
   const u = ups();
   const storeNew = cat.store && (+cat.store.versionCode || 0) > STORE_VERSION;
   const nw = apps().filter(a => fresh.includes(a.id));
-  $('banner').innerHTML = (nw.length ? '<button class="banner" data-open="' + esc(nw[0].id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 5.6L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.4z"/></svg><div class="tx"><b>' + (nw.length > 1 ? t('newApps', {n:nw.length}) : esc(t('newApp', {name:nw[0].name}))) + '</b><span>' + (nw.length > 1 ? esc(nw.map(a => a.name).join(', ')) : t('tapSee')) + '</span></div></button>' : '') + (storeNew ? '<button class="banner" data-self="1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><div class="tx"><b>' + t('storeNew') + '</b><span>' + t('storeNewS') + '</span></div></button>' : '') +
-    (u.length ? '<button class="banner" data-t="updates"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><div class="tx"><b>' + (u.length > 1 ? t('upN', {n:u.length}) : t('up1')) + '</b><span>' + esc(u.map(a => a.name).join(', ')) + '</span></div></button>' : '');
+  /* No orange banners: only the Update buttons. Athar's own update shows as a card with an Update button. */
+  $('banner').innerHTML = '';
+  const self = storeNew ? '<div class="card" data-self="1" role="button" tabindex="0"><div class="ic"><img src="' + ATHAR_ICON + '" alt=""></div>' +
+    '<div><div class="nm"><span>Athar</span><span class="ar">أثر</span></div><div class="tg tx">' + t('storeNew') + '</div><div class="mt">v' + esc(cat.store.versionCode) + '</div></div>' +
+    (busy === 'athar' ? '<button class="btn" disabled>…</button>' : '<button class="btn up" data-self="1">' + t('update') + '</button>') + '</div>' : '';
   const ql = q.trim().toLowerCase();
   const list = apps().filter(a => (filt === 'all' || a.cat === filt) &&
     (!ql || [a.name, a.nameAr, loc(a.tagline), loc(a.desc)].join(' ').toLowerCase().includes(ql)));
-  $('list').innerHTML = list.length ? list.map(card).join('')
+  $('list').innerHTML = list.length ? self + list.map(card).join('')
     : !apps().length ? '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><b>' + t('noApps') + '</b>' + (src === 'online' ? '' : t('noAppsS')) + '</div>'
     : '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><b>' + t('noApp') + '</b>' + t('noAppS') + '</div>';
-  $('ulist').innerHTML = u.length ? u.map(card).join('')
+  $('ulist').innerHTML = (u.length || self) ? self + u.map(card).join('')
     : '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><b>' + t('allUp') + '</b>' + t('allUpS') + '</div>';
-  const b = $('badge'); b.hidden = !u.length; b.textContent = u.length;
+  const nb = u.length + (storeNew ? 1 : 0); const b = $('badge'); b.hidden = !nb; b.textContent = nb;
   $('howSteps').innerHTML = ['s1', 's2', 's3'].map(k => '<li><span class="tx">' + t(k) + '</span></li>').join('');
   $('ver').textContent = t('ver', {v:STORE_VERSION});
   const pb = $('permBtn'); pb.textContent = canInst ? '✓ ' + t('allowed') : t('allow'); pb.className = canInst ? 'btn done' : 'btn';
@@ -568,11 +574,14 @@ async function refresh(manual){
   if(loading) return; loading = true;
   const r = $('ptr'); if(manual) r.classList.add('spin');
   try{
-    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
-    const res = await fetch(CATALOG_URL + '?t=' + Date.now(), {cache:'no-store', signal:ctl.signal});
-    clearTimeout(tm);
-    if(!res.ok) throw new Error('http');
-    const j = await res.json();
+    const get = async (u, opt) => {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
+      try{ const r = await fetch(u, Object.assign({cache:'no-store', signal:ctl.signal}, opt)); if(!r.ok) throw new Error('http ' + r.status); return await r.json(); }
+      finally{ clearTimeout(tm); }
+    };
+    let j;
+    try{ j = await get(CATALOG_API, {headers:{Accept:'application/vnd.github.raw+json'}}); }
+    catch(e){ j = await get(CATALOG_URL + '?t=' + Date.now()); }
     if(!j || !Array.isArray(j.apps)) throw new Error('bad');
     cat = j; src = 'online'; lastOk = Date.now();
     ls.set('at-cat', cat); ls.set('at-last', lastOk);

@@ -57,7 +57,7 @@ public class AtharWorker extends Worker {
         String url = sp.getString("url", "");
         if (url == null || !url.startsWith("https://")) return Result.success();
         try {
-            JSONObject cat = new JSONObject(get(url + "?t=" + System.currentTimeMillis()));
+            JSONObject cat = new JSONObject(fresh(url));
             JSONArray apps = cat.optJSONArray("apps");
             if (apps == null) return Result.success();
 
@@ -152,8 +152,24 @@ public class AtharWorker extends Worker {
         }
     }
 
-    private static String get(String address) throws Exception {
+    /** The list, read from GitHub's always-fresh address first (the raw address can serve an old copy). */
+    private static String fresh(String rawUrl) throws Exception {
+        java.util.regex.Matcher m = java.util.regex.Pattern
+            .compile("^https://raw\\.githubusercontent\\.com/([^/]+)/([^/]+)/([^/]+)/(.+)$").matcher(rawUrl);
+        if (m.find()) {
+            try {
+                return get("https://api.github.com/repos/" + m.group(1) + "/" + m.group(2) + "/contents/" + m.group(4) + "?ref=" + m.group(3),
+                    "application/vnd.github.raw+json");
+            } catch (Exception ignored) {
+                // fall back to the raw address
+            }
+        }
+        return get(rawUrl + "?t=" + System.currentTimeMillis(), null);
+    }
+
+    private static String get(String address, String accept) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(address).openConnection();
+        if (accept != null) c.setRequestProperty("Accept", accept);
         c.setConnectTimeout(20000);
         c.setReadTimeout(20000);
         c.setRequestProperty("User-Agent", "Athar");
