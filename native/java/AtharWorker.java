@@ -41,10 +41,11 @@ public class AtharWorker extends Worker {
 
     public static void schedule(Context ctx) {
         Constraints cons = new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build();
-        PeriodicWorkRequest req = new PeriodicWorkRequest.Builder(AtharWorker.class, 3, TimeUnit.HOURS)
+        PeriodicWorkRequest req = new PeriodicWorkRequest.Builder(AtharWorker.class, 30, TimeUnit.MINUTES)
             .setConstraints(cons)
             .build();
-        WorkManager.getInstance(ctx).enqueueUniquePeriodicWork("athar_check", ExistingPeriodicWorkPolicy.KEEP, req);
+        // UPDATE: phones that had the old 3-hour check switch to the new 30-minute check
+        WorkManager.getInstance(ctx).enqueueUniquePeriodicWork("athar_check", ExistingPeriodicWorkPolicy.UPDATE, req);
     }
 
     @NonNull
@@ -144,7 +145,7 @@ public class AtharWorker extends Worker {
             if (Build.VERSION.SDK_INT >= 26) {
                 NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
                 if (nm != null && nm.getNotificationChannel(CHANNEL) == null) {
-                    nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Athar", NotificationManager.IMPORTANCE_DEFAULT));
+                    nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Athar", NotificationManager.IMPORTANCE_HIGH));
                 }
             }
             Intent open = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
@@ -160,7 +161,7 @@ public class AtharWorker extends Worker {
                 .setContentText(text)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
                 .setAutoCancel(true)
-                .setPriority(NotificationCompat.PRIORITY_DEFAULT);
+                .setPriority(NotificationCompat.PRIORITY_HIGH);
             if (pi != null) b.setContentIntent(pi);
             NotificationManagerCompat.from(ctx).notify(id, b.build());
         } catch (SecurityException ignored) {

@@ -187,6 +187,21 @@ public class AtharPlugin extends Plugin {
         }
     }
 
+    /** What the background check already announced (so Athar doesn't announce it twice). */
+    @PluginMethod
+    public void getState(PluginCall call) {
+        SharedPreferences sp = getContext().getSharedPreferences("athar", Context.MODE_PRIVATE);
+        JSObject r = new JSObject();
+        try {
+            r.put("seen", new JSArray(sp.getString("seen", "[]")));
+            r.put("told", new JSObject(sp.getString("told", "{}")));
+        } catch (Exception e) {
+            r.put("seen", new JSArray());
+            r.put("told", new JSObject());
+        }
+        call.resolve(r);
+    }
+
     /** Settings for the background check (list address, texts, what was already seen). */
     @PluginMethod
     public void sync(PluginCall call) {
@@ -199,10 +214,29 @@ public class AtharPlugin extends Plugin {
         ed.putString("tNews", call.getString("tNews", "{n} new apps"));
         ed.putString("tUpd", call.getString("tUpd", "Update available: {name}"));
         ed.putString("tStore", call.getString("tStore", "New version of Athar"));
-        JSArray seen = call.getArray("seen");
-        ed.putString("seen", seen == null ? "[]" : seen.toString());
-        JSObject told = call.getObject("told");
-        ed.putString("told", told == null ? "{}" : told.toString());
+        SharedPreferences sp = getContext().getSharedPreferences("athar", Context.MODE_PRIVATE);
+        try {
+            java.util.LinkedHashSet<String> all = new java.util.LinkedHashSet<>();
+            org.json.JSONArray oldSeen = new org.json.JSONArray(sp.getString("seen", "[]"));
+            for (int i = 0; i < oldSeen.length(); i++) all.add(oldSeen.optString(i));
+            JSArray seen = call.getArray("seen");
+            if (seen != null) for (int i = 0; i < seen.length(); i++) all.add(seen.optString(i));
+            org.json.JSONArray seenOut = new org.json.JSONArray();
+            for (String s : all) if (!s.isEmpty()) seenOut.put(s);
+            ed.putString("seen", seenOut.toString());
+
+            org.json.JSONObject told = new org.json.JSONObject(sp.getString("told", "{}"));
+            JSObject inTold = call.getObject("told");
+            if (inTold != null) {
+                java.util.Iterator<String> keys = inTold.keys();
+                while (keys.hasNext()) {
+                    String k = keys.next();
+                    told.put(k, Math.max(told.optLong(k, 0), inTold.optLong(k, 0)));
+                }
+            }
+            ed.putString("told", told.toString());
+        } catch (Exception ignored) {
+        }
         ed.apply();
         call.resolve();
     }
