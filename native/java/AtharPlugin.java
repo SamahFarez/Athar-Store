@@ -187,6 +187,25 @@ public class AtharPlugin extends Plugin {
         }
     }
 
+    /** Newest build number of each GitHub repo ("owner/repo"), read directly from GitHub. */
+    @PluginMethod
+    public void latestTags(final PluginCall call) {
+        final JSArray repos = call.getArray("repos");
+        new Thread(() -> {
+            JSObject tags = new JSObject();
+            if (repos != null) {
+                for (int i = 0; i < repos.length(); i++) {
+                    String r = repos.optString(i, "");
+                    long v = AtharWorker.latestTag(r);
+                    if (v > 0) tags.put(r, v);
+                }
+            }
+            JSObject out = new JSObject();
+            out.put("tags", tags);
+            call.resolve(out);
+        }).start();
+    }
+
     /** What the background check already announced (so Athar doesn't announce it twice). */
     @PluginMethod
     public void getState(PluginCall call) {
