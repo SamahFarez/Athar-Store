@@ -36,10 +36,14 @@ button{cursor:pointer}
 .tx{unicode-bidi:plaintext;text-align:start}
 /* top bar */
 .top{position:sticky;top:0;z-index:6;background:var(--topBg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--skyLine)}
-.topin{max-width:720px;margin:0 auto;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:calc(var(--st) + 10px) 14px 10px}
-.refresh{width:44px;height:44px;border-radius:50%;border:1px solid var(--skyLine);background:var(--chip);display:grid;place-items:center;color:var(--skyInk)}
-.refresh svg{width:20px;height:20px}
-.refresh.spin svg{animation:sp 1s linear infinite}
+.topin{max-width:720px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:calc(var(--st) + 10px) 14px 10px}
+.ptr{position:fixed;left:50%;top:calc(var(--st) + 52px);width:42px;height:42px;margin-left:-21px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--teal);
+display:grid;place-items:center;z-index:7;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;transform:translateY(-30px) scale(.6);transition:transform .25s,opacity .25s;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ptr svg{width:22px;height:22px}
+.ptr.drag{transition:none}
+.ptr.spin{opacity:1;transform:translateY(24px) scale(1)}
+.ptr.spin svg{animation:sp .9s linear infinite}
+body{overscroll-behavior-y:contain}
 @keyframes sp{to{transform:rotate(360deg)}}
 .brand{position:relative;width:64px;height:52px;display:grid;place-items:center}
 .logo{position:relative;font-family:"Aref Ruqaa",serif;font-weight:700;font-size:44px;line-height:1.15;margin:0;direction:rtl;padding:0 2px;
@@ -47,7 +51,7 @@ background:linear-gradient(160deg,var(--g1) 10%,var(--g2) 45%,var(--g3) 95%);-we
 .spark{position:absolute;fill:var(--g1);animation:tw 2.8s ease-in-out infinite}
 .s1{width:10px;height:10px;top:4px;left:4px}.s2{width:7px;height:7px;bottom:8px;left:0;animation-delay:.9s;fill:var(--g2)}.s3{width:6px;height:6px;top:0;right:2px;animation-delay:1.7s}
 @keyframes tw{50%{opacity:.25;transform:scale(.6)}}
-@media(prefers-reduced-motion:reduce){.spark,.refresh.spin svg{animation:none}}
+@media(prefers-reduced-motion:reduce){.spark,.ptr.spin svg{animation:none}}
 /* main */
 main{padding:4px 16px 8px;max-width:720px;margin:0 auto}
 .search{color:var(--ink);display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:23px;padding:0 14px;height:46px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -71,10 +75,11 @@ h2{font-size:24px;margin:8px 2px 12px;font-weight:700;line-height:1.2}
 .ic svg{width:34px;height:34px}
 .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
 .ic.big{width:84px;height:84px;border-radius:24px}.ic.big svg{width:48px;height:48px}
-.nm{font-weight:700;font-size:17px;line-height:1.2;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
+.nm{font-weight:700;font-size:17px;line-height:1.3;display:flex;flex-wrap:nowrap;gap:0 8px;align-items:baseline;overflow:hidden;white-space:nowrap;height:1.3em}
+.nm>span{overflow:hidden;text-overflow:ellipsis;min-width:0}.nm>span:first-child{flex:0 1 auto}.nm .ar,.nm .new{flex:none}
 .new{font-size:12px;font-weight:700;background:var(--flame);color:#fff;border-radius:9px;padding:0 8px;line-height:20px;align-self:center}
 .nm .ar{font-weight:700;font-size:17px;color:var(--teal)}
-.tg{font-size:14px;color:var(--mut);line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tg{font-size:14px;color:var(--mut);line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:2.7em}
 .mt{font-size:13px;color:var(--mut);margin-top:3px;white-space:nowrap}
 .btn{display:inline-grid;place-items:center;min-width:88px;height:40px;padding:0 16px;border-radius:20px;border:0;background:var(--teal);color:var(--onTeal);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
 .btn.up{background:var(--flame);color:#fff}
@@ -145,9 +150,6 @@ h2{font-size:24px;margin:8px 2px 12px;font-weight:700;line-height:1.2}
 <body class="night">
 <div class="skybg"></div><canvas id="sky" aria-hidden="true"></canvas>
 <header class="top"><div class="topin">
-  <button class="refresh" id="refresh" data-al="refresh">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>
-  </button>
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" data-ph="search" autocomplete="off"></label>
   <div class="brand" aria-label="Athar">
     <svg class="spark s1" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z"/></svg>
@@ -157,6 +159,7 @@ h2{font-size:24px;margin:8px 2px 12px;font-weight:700;line-height:1.2}
   </div>
 </div></header>
 
+<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></div>
 <main>
   <section id="v-apps">
     <div class="chips" id="chips"></div>
@@ -544,8 +547,26 @@ function checkNews(){
   syncNative();
 }
 
+/* Newest build of each app, read directly on GitHub by the phone
+   (so updates show even if the online list hasn't been refreshed yet) */
+const repoOf = u => { const m = /^https:\/\/github\.com\/([A-Za-z0-9._-]+\/[A-Za-z0-9._-]+)\/releases\//.exec(String(u || '')); return m ? m[1] : null; };
+async function liveTags(){
+  const n = NAT(); if(!n || !n.latestTags) return;
+  const list = apps().map(a => repoOf(a.apk)).filter(Boolean);
+  const sr = cat.store && repoOf(cat.store.apk); if(sr) list.push(sr);
+  if(!list.length) return;
+  try{
+    const r = await n.latestTags({repos:list}); const tg = (r && r.tags) || {};
+    for(const a of apps()){ const v = +tg[repoOf(a.apk)] || 0; if(v > (+a.versionCode || 0)) a.versionCode = v; }
+    if(sr && (+tg[sr] || 0) > (+cat.store.versionCode || 0)) cat.store.versionCode = +tg[sr];
+    ls.set('at-cat', cat);
+  }catch(e){}
+}
+
+let loading = false;
 async function refresh(manual){
-  const r = $('refresh'); r.classList.add('spin');
+  if(loading) return; loading = true;
+  const r = $('ptr'); if(manual) r.classList.add('spin');
   try{
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
     const res = await fetch(CATALOG_URL + '?t=' + Date.now(), {cache:'no-store', signal:ctl.signal});
@@ -555,6 +576,7 @@ async function refresh(manual){
     if(!j || !Array.isArray(j.apps)) throw new Error('bad');
     cat = j; src = 'online'; lastOk = Date.now();
     ls.set('at-cat', cat); ls.set('at-last', lastOk);
+    await liveTags();
     await refreshInstalled();
     await mergeNative();
     checkNews();
@@ -564,7 +586,8 @@ async function refresh(manual){
     src = ls.get('at-cat', null) ? 'saved' : 'sample';
     if(manual) toast(src === 'sample' ? t('allGood') : t('offline'));
   }
-  r.classList.remove('spin'); render();
+  loading = false;
+  setTimeout(() => r.classList.remove('spin'), manual ? 350 : 0); render();
 }
 
 document.addEventListener('click', e => {
@@ -605,7 +628,35 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('error', e => { if(e.target.tagName === 'IMG' && e.target.parentNode && e.target.parentNode.classList.contains('ic')) e.target.remove(); }, true);
 $('q').addEventListener('input', e => { q = e.target.value; if(tab !== 'apps') tab = 'apps'; render(); });
-$('refresh').addEventListener('click', () => refresh(true));
+/* Pull down from the top of the list to refresh (like Instagram) */
+{
+  const P = $('ptr'), LIMIT = 80;
+  let y0 = null, dy = 0;
+  const can = () => !$('veil').classList.contains('on') && (window.scrollY || document.documentElement.scrollTop) <= 0 && !loading;
+  const start = y => { if(can()){ y0 = y; dy = 0; } };
+  const move = y => {
+    if(y0 === null) return;
+    dy = y - y0;
+    if(dy <= 0){ P.classList.remove('drag'); P.style.cssText = ''; return; }
+    const d = Math.min(dy * .5, LIMIT);
+    P.classList.add('drag');
+    P.style.opacity = Math.min(1, d / 40);
+    P.style.transform = 'translateY(' + (d - 30) + 'px) rotate(' + (d * 4) + 'deg) scale(' + (.6 + Math.min(.4, d / 150)) + ')';
+  };
+  const end = () => {
+    if(y0 === null) return;
+    const go = dy * .5 >= 56;
+    y0 = null; P.classList.remove('drag'); P.style.cssText = '';
+    if(go) refresh(true);
+  };
+  addEventListener('touchstart', e => start(e.touches[0].clientY), {passive:true});
+  addEventListener('touchmove', e => move(e.touches[0].clientY), {passive:true});
+  addEventListener('touchend', end, {passive:true});
+  addEventListener('touchcancel', end, {passive:true});
+  addEventListener('mousedown', e => { if(!e.target.closest('button,input,a,label')) start(e.clientY); });
+  addEventListener('mousemove', e => { if(y0 !== null && e.buttons) move(e.clientY); });
+  addEventListener('mouseup', end);
+}
 $('permBtn').addEventListener('click', () => { if(!canInst) askInstall(); });
 /* Share: opens the phone's share menu (any app: WhatsApp, Messages, Telegram…) */
 $('shareBtn').addEventListener('click', async () => {
@@ -626,7 +677,7 @@ let backT = 0;
 const onBack = () => {
   if(Date.now() - backT < 800) return; backT = Date.now();
   refreshInstalled().then(() => { if($('veil').classList.contains('on') && $('sheet').querySelector('.wel')) welcome(); });
-  if(Date.now() - lastOk > 600000) refresh(false);
+  if(Date.now() - lastOk > 120000) refresh(false);
 };
 document.addEventListener('visibilitychange', () => { if(!document.hidden) onBack(); });
 document.addEventListener('resume', onBack); window.addEventListener('resume', onBack); window.addEventListener('focus', onBack);
@@ -710,6 +761,7 @@ refreshInstalled();
 syncNative();
 refresh(false);
 cacheIcons();
+setInterval(() => { if(!document.hidden) refresh(false); }, 300000);   // checks by itself every 5 minutes while open
 }
 </script>
 </body>
