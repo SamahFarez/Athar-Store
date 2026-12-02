@@ -56,7 +56,7 @@
       "c1": "#8A5CDB",
       "c2": "#F4A9C8",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=14",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=17",
       "tagline": {
         "en": "Memorize the Quran, revise it, and remember Allah",
         "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
@@ -85,11 +85,54 @@
         ]
       },
       "version": "1.0",
-      "versionCode": 14,
+      "versionCode": 17,
       "size": 5,
       "updated": "2026-12-02",
       "package": "com.hifzjourney.app",
       "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Muddakir.apk"
+    },
+    {
+      "id": "my-week",
+      "name": "Sa'y",
+      "nameAr": "سعي",
+      "cat": "plan",
+      "c1": "#F3C6F0",
+      "c2": "#121A44",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/My-Week/main/athar-icon.png?v=18",
+      "tagline": {
+        "en": "Your weekly to-do notebook, sorted by priority",
+        "fr": "Ton carnet de tâches de la semaine, trié par priorité",
+        "ar": "دفتر مهامك الأسبوعي، مرتب حسب الأولوية"
+      },
+      "desc": {
+        "en": "Write down everything for the week, then place each task on a day. Sort by urgent and important, tick tasks off, and push the rest to another day. Also includes a shopping list by category and a New experiences tracker with XP and levels.",
+        "fr": "Note tout ce que tu as à faire cette semaine, puis place chaque tâche sur un jour. Trie par urgent et important, coche ce qui est fait et reporte le reste à un autre jour. Inclut aussi une liste de courses par catégorie et un suivi des nouvelles expériences avec XP et niveaux.",
+        "ar": "اكتب كل ما عليك هذا الأسبوع، ثم ضع كل مهمة في يومها. رتّب حسب العاجل والمهم، وأشّر على ما أنجزته، وأجّل الباقي ليوم آخر. يضم أيضًا قائمة مشتريات حسب الفئة ومتابعة للتجارب الجديدة بنقاط الخبرة والمستويات."
+      },
+      "changes": {
+        "en": [
+          "New name and logo: سعي in Ruqaa calligraphy",
+          "Soft moving background with stars",
+          "Clearer add bar with priority icons"
+        ],
+        "fr": [
+          "Nouveau nom et logo : سعي en calligraphie Ruqaa",
+          "Fond animé tout doux avec des étoiles",
+          "Barre d'ajout plus claire avec des icônes de priorité"
+        ],
+        "ar": [
+          "اسم وشعار جديدان: سعي بخط الرقعة",
+          "خلفية متحركة هادئة مع نجوم",
+          "شريط إضافة أوضح مع أيقونات الأولوية"
+        ]
+      },
+      "version": "1.1",
+      "versionCode": 18,
+      "size": 4,
+      "updated": "2026-12-02",
+      "package": "com.myweek.notebook",
+      "apk": "https://github.com/SamahFarez/My-Week/releases/latest/download/My-Week.apk"
     },
     {
       "id": "wird",
@@ -99,38 +142,38 @@
       "c1": "#4E6B57",
       "c2": "#B0825A",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Wird-Duaa/main/athar-icon.png?v=3",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Wird-Duaa/main/athar-icon.png?v=5",
       "tagline": {
-        "en": "Your daily adhkar and duas after each prayer",
-        "fr": "Tes adhkar et duas après chaque prière",
-        "ar": "أذكارك وأدعيتك بعد كل صلاة"
+        "en": "Your daily duas after each prayer",
+        "fr": "Tes duas quotidiennes après chaque prière",
+        "ar": "أدعيتك اليومية بعد كل صلاة"
       },
       "desc": {
-        "en": "Each prayer covers one side of your life: adhkar, morning and evening adhkar, and your own duas, with a streak to stay consistent. Includes Jawami' al-Dua, times of istijaba, prayers for loved ones, and reminders based on your city's prayer times.",
-        "fr": "Chaque prière couvre un domaine de ta vie : adhkar, adhkar du matin et du soir, et tes propres duas, avec une série pour rester régulier. Avec Jawami' al-Dua, les moments d'istijaba, les duas pour tes proches et des rappels selon les horaires de ta ville.",
-        "ar": "لكل صلاة جانب من حياتك: الأذكار وأذكار الصباح والمساء وأدعيتك الخاصة، مع سلسلة تعينك على المداومة. فيه جوامع الدعاء وأوقات الإجابة والدعاء للأحبة، وتذكيرات حسب مواقيت مدينتك."
+        "en": "Your favorite duas after each prayer, sorted by topic, with Jawami' al-Dua, times of istijaba and prayers for your loved ones. Reminders follow your city's prayer times, and a streak helps you stay consistent.",
+        "fr": "Tes duas favorites après chaque prière, classées par thème, avec les Jawami' al-Dua, les moments d'istijaba et les duas pour tes proches. Les rappels suivent les horaires de ta ville, et une série t'aide à rester régulier.",
+        "ar": "أدعيتك المفضلة بعد كل صلاة مرتّبة حسب الموضوع، مع جوامع الدعاء وأوقات الإجابة والدعاء للأحبة. التذكيرات تتبع مواقيت مدينتك، وسلسلة الأيام تعينك على المداومة."
       },
       "changes": {
         "en": [
-          "Prayer times calculated for your city, no internet needed",
-          "Short, calm notifications with the Wird logo",
-          "26 Jawami' al-Dua and a Short / Full switch"
+          "Duas only: favorites with ♥, sorted by topic",
+          "Undo after every tap, and Uncheck all",
+          "New home screen, livelier colors, prayers for Palestine and Sudan"
         ],
         "fr": [
-          "Horaires de prière calculés pour ta ville, sans internet",
-          "Notifications courtes et discrètes avec le logo Wird",
-          "26 Jawami' al-Dua et un choix Court / Complet"
+          "Que des duas : favorites avec ♥, classées par thème",
+          "Annuler après chaque appui, et Tout décocher",
+          "Nouvel accueil, couleurs plus vives, duas pour la Palestine et le Soudan"
         ],
         "ar": [
-          "مواقيت الصلاة محسوبة لمدينتك دون إنترنت",
-          "إشعارات قصيرة وهادئة بشعار ورد",
-          "٢٦ من جوامع الدعاء مع خيار مختصر / كامل"
+          "أدعية فقط: المفضلة بـ ♥ مرتّبة حسب الموضوع",
+          "تراجع بعد كل لمسة، وإلغاء تحديد الكل",
+          "واجهة جديدة وألوان أزهى، ودعاء لفلسطين والسودان"
         ]
       },
-      "version": "1.1",
-      "versionCode": 3,
+      "version": "1.2",
+      "versionCode": 5,
       "size": 5,
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "package": "com.wirddaily.app",
       "apk": "https://github.com/SamahFarez/Wird-Duaa/releases/latest/download/Wird-Duaa.apk"
     }
