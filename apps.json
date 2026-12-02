@@ -1,6 +1,6 @@
 {
   "store": {
-    "versionCode": 8,
+    "versionCode": 9,
     "package": "com.athar.app",
     "apk": "https://github.com/SamahFarez/Athar-Store/releases/latest/download/athar.apk"
   },
@@ -13,7 +13,7 @@
       "c1": "#F3D27A",
       "c2": "#0A1633",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Fastabiq/main/athar-icon.png?v=13",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Fastabiq/main/athar-icon.png?v=14",
       "tagline": {
         "en": "Race to good deeds with your friends",
         "fr": "Rivalisez de bonnes actions entre amis",
@@ -42,7 +42,7 @@
         ]
       },
       "version": "1.0",
-      "versionCode": 13,
+      "versionCode": 14,
       "size": 7,
       "updated": "2026-12-02",
       "package": "com.fastabiqu.app",
