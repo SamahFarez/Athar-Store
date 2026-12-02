@@ -77,7 +77,7 @@ public class AtharWorker extends Worker {
                 String id = a.optString("id", "");
                 String name = a.optString("name", id);
                 String pkg = a.optString("package", "");
-                long vc = a.optLong("versionCode", 0);
+                long vc = Math.max(a.optLong("versionCode", 0), latestTag(repoOf(a.optString("apk", ""))));
                 if (id.isEmpty()) continue;
                 if (!seen.contains(id)) {
                     if (!first) fresh.add(name);
@@ -104,7 +104,7 @@ public class AtharWorker extends Worker {
 
             JSONObject store = cat.optJSONObject("store");
             if (store != null) {
-                long svc = store.optLong("versionCode", 0);
+                long svc = Math.max(store.optLong("versionCode", 0), latestTag(repoOf(store.optString("apk", ""))));
                 PackageInfo me = pm.getPackageInfo(ctx.getPackageName(), 0);
                 long mine = Build.VERSION.SDK_INT >= 28 ? me.getLongVersionCode() : me.versionCode;
                 if (svc > mine && told.optLong("__store", 0) < svc) {
@@ -120,6 +120,36 @@ public class AtharWorker extends Worker {
             // try again at the next check
         }
         return Result.success();
+    }
+
+    /** "owner/repo" from a GitHub download link, or null. */
+    static String repoOf(String apk) {
+        if (apk == null) return null;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("^https://github\\.com/([A-Za-z0-9._-]+/[A-Za-z0-9._-]+)/releases/").matcher(apk);
+        return m.find() ? m.group(1) : null;
+    }
+
+    /** Newest build number published on GitHub for "owner/repo" (tag v<number>), read directly, or 0. */
+    static long latestTag(String repo) {
+        if (repo == null || !repo.matches("[A-Za-z0-9._-]+/[A-Za-z0-9._-]+")) return 0;
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new URL("https://github.com/" + repo + "/releases/latest").openConnection();
+            c.setInstanceFollowRedirects(false);
+            c.setRequestMethod("HEAD");
+            c.setConnectTimeout(15000);
+            c.setReadTimeout(15000);
+            c.setRequestProperty("User-Agent", "Athar");
+            c.getResponseCode();
+            String loc = c.getHeaderField("Location");
+            if (loc == null) return 0;
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("/tag/v(\\d+)/?$").matcher(loc);
+            return m.find() ? Long.parseLong(m.group(1)) : 0;
+        } catch (Exception e) {
+            return 0;
+        } finally {
+            if (c != null) c.disconnect();
+        }
     }
 
     private static String get(String address) throws Exception {
