@@ -13,7 +13,7 @@
       "c1": "#F3D27A",
       "c2": "#0A1633",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Fastabiq/main/athar-icon.png?v=12",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Fastabiq/main/athar-icon.png?v=13",
       "tagline": {
         "en": "Race to good deeds with your friends",
         "fr": "Rivalisez de bonnes actions entre amis",
@@ -42,9 +42,9 @@
         ]
       },
       "version": "1.0",
-      "versionCode": 12,
+      "versionCode": 13,
       "size": 7,
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "package": "com.fastabiqu.app",
       "apk": "https://github.com/SamahFarez/Fastabiq/releases/latest/download/Fastabiq.apk"
     },
@@ -56,7 +56,7 @@
       "c1": "#8A5CDB",
       "c2": "#F4A9C8",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=12",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=14",
       "tagline": {
         "en": "Memorize the Quran, revise it, and remember Allah",
         "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
@@ -85,11 +85,11 @@
         ]
       },
       "version": "1.0",
-      "versionCode": 12,
+      "versionCode": 14,
       "size": 5,
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "package": "com.hifzjourney.app",
-      "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Quran-Journey.apk"
+      "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Muddakir.apk"
     },
     {
       "id": "wird",
