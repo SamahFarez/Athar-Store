@@ -96,40 +96,40 @@
       "c1": "#F7A0C8",
       "c2": "#C9A8FF",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/budget-tracker/main/athar-icon.png?v=20",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Money-Diary/main/athar-icon.png?v=21",
       "tagline": {
-        "en": "Your monthly budget, pay and small business in one diary",
-        "fr": "Ton budget, ta paie et ton petit business dans un seul carnet",
-        "ar": "ميزانيتك وراتبك ومشروعك الصغير في مذكرة واحدة"
+        "en": "Your monthly budget, pay and side projects in one diary",
+        "fr": "Ton budget, ta paie et tes projets dans un seul carnet",
+        "ar": "ميزانيتك وراتبك ومشاريعك الجانبية في مذكرة واحدة"
       },
       "desc": {
-        "en": "Plan each month from payday to payday, tick what you really spent, and track savings, debts, sadaqa and prélèvements. Estimate your apprentice pay from your work calendar and follow your Vinted business profit week by week.",
-        "fr": "Planifie chaque mois d'une paie à l'autre, coche ce que tu as vraiment dépensé et suis ton épargne, tes dettes, ta sadaqa et tes prélèvements. Estime ton salaire d'apprentie avec ton calendrier de travail et suis le bénéfice de ton business Vinted semaine après semaine.",
-        "ar": "خطّطي لكل شهر من راتب إلى راتب، وأشّري على ما صرفتِه فعلًا، وتابعي ادخارك وديونك وصدقتك واقتطاعاتك. قدّري راتب التمهين من تقويم عملك وتابعي ربح مشروعك على Vinted أسبوعًا بأسبوع."
+        "en": "Plan each month from payday to payday, tick what you really spent, and track savings, debts, sadaqa and recurring payments. Estimate your pay from your work calendar and follow the profit of your side projects, whether you sell products, offer services or create online.",
+        "fr": "Planifie chaque mois d'une paie à l'autre, coche ce que tu as vraiment dépensé et suis ton épargne, tes dettes, ta sadaqa et tes prélèvements. Estime ta paie avec ton calendrier de travail et suis le bénéfice de tes projets, que tu vendes des produits, proposes des services ou crées en ligne.",
+        "ar": "خطّطي لكل شهر من راتب إلى راتب، وأشّري على ما صرفتِه فعلًا، وتابعي ادخارك وديونك وصدقتك واقتطاعاتك. قدّري راتبك من تقويم عملك وتابعي ربح مشاريعك الجانبية، سواء كنتِ تبيعين منتجات أو تقدّمين خدمات أو تصنعين محتوى على الإنترنت."
       },
       "changes": {
         "en": [
-          "Now in English, French and Arabic",
-          "See what you've earned so far this month",
-          "Pause your contract (unpaid days)"
+          "Projects for any kind of side business: products, services, food, online",
+          "Choose your currency and pay type (fixed, hourly or French apprenticeship)",
+          "Welcome screen for new users"
         ],
         "fr": [
-          "Disponible en anglais, français et arabe",
-          "Vois ce que tu as gagné jusqu'ici ce mois-ci",
-          "Suspends ton contrat (jours non payés)"
+          "Projets pour tout type d'activité : produits, services, cuisine, en ligne",
+          "Choisis ta devise et ton type de paie (fixe, à l'heure ou apprentissage en France)",
+          "Écran d'accueil pour les nouveaux utilisateurs"
         ],
         "ar": [
-          "متوفر الآن بالإنجليزية والفرنسية والعربية",
-          "اعرفي ما كسبتِه حتى الآن هذا الشهر",
-          "إيقاف العقد مؤقتًا (أيام غير مدفوعة)"
+          "مشاريع لأي نوع من الأعمال الجانبية: منتجات، خدمات، أكل، إنترنت",
+          "اختاري عملتك ونوع راتبك (ثابت، بالساعة أو تمهين في فرنسا)",
+          "شاشة ترحيب للمستخدمين الجدد"
         ]
       },
-      "version": "1.27",
-      "versionCode": 20,
+      "version": "1.28",
+      "versionCode": 21,
       "size": 5,
       "updated": "2026-12-03",
       "package": "com.moneydiary.app",
-      "apk": "https://github.com/SamahFarez/budget-tracker/releases/latest/download/budget-tracker.apk"
+      "apk": "https://github.com/SamahFarez/Money-Diary/releases/latest/download/budget-tracker.apk"
     },
     {
       "id": "swipesort",
