@@ -6,6 +6,92 @@
   },
   "apps": [
     {
+      "id": "money-diary",
+      "name": "Money Diary",
+      "nameAr": "يوميات المال",
+      "cat": "money",
+      "c1": "#F7A0C8",
+      "c2": "#C9A8FF",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/budget-tracker/main/athar-icon.png?v=20",
+      "tagline": {
+        "en": "Your monthly budget, pay and small business in one diary",
+        "fr": "Ton budget, ta paie et ton petit business dans un seul carnet",
+        "ar": "ميزانيتك وراتبك ومشروعك الصغير في مذكرة واحدة"
+      },
+      "desc": {
+        "en": "Plan each month from payday to payday, tick what you really spent, and track savings, debts, sadaqa and prélèvements. Estimate your apprentice pay from your work calendar and follow your Vinted business profit week by week.",
+        "fr": "Planifie chaque mois d'une paie à l'autre, coche ce que tu as vraiment dépensé et suis ton épargne, tes dettes, ta sadaqa et tes prélèvements. Estime ton salaire d'apprentie avec ton calendrier de travail et suis le bénéfice de ton business Vinted semaine après semaine.",
+        "ar": "خطّطي لكل شهر من راتب إلى راتب، وأشّري على ما صرفتِه فعلًا، وتابعي ادخارك وديونك وصدقتك واقتطاعاتك. قدّري راتب التمهين من تقويم عملك وتابعي ربح مشروعك على Vinted أسبوعًا بأسبوع."
+      },
+      "changes": {
+        "en": [
+          "Now in English, French and Arabic",
+          "See what you've earned so far this month",
+          "Pause your contract (unpaid days)"
+        ],
+        "fr": [
+          "Disponible en anglais, français et arabe",
+          "Vois ce que tu as gagné jusqu'ici ce mois-ci",
+          "Suspends ton contrat (jours non payés)"
+        ],
+        "ar": [
+          "متوفر الآن بالإنجليزية والفرنسية والعربية",
+          "اعرفي ما كسبتِه حتى الآن هذا الشهر",
+          "إيقاف العقد مؤقتًا (أيام غير مدفوعة)"
+        ]
+      },
+      "version": "1.27",
+      "versionCode": 20,
+      "size": 5,
+      "updated": "2026-12-03",
+      "package": "com.moneydiary.app",
+      "apk": "https://github.com/SamahFarez/budget-tracker/releases/latest/download/budget-tracker.apk"
+    },
+    {
+      "id": "swipesort",
+      "name": "SwipeSort",
+      "nameAr": "فرز الصور",
+      "cat": "other",
+      "c1": "#8CCBFF",
+      "c2": "#FF9CCB",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/SwipeSort/main/athar-icon.png?v=9",
+      "tagline": {
+        "en": "Your gallery, sorted one swipe at a time",
+        "fr": "Ta galerie, triée d'un simple glissement",
+        "ar": "معرضك مرتّب بسحبة واحدة"
+      },
+      "desc": {
+        "en": "A pastel gallery that groups your photos and videos by month, country and village using their own metadata. Swipe to sort them into albums, filter by date, place, camera or shape, and turn any selection into real folders ready for Instagram.",
+        "fr": "Une galerie pastel qui regroupe tes photos et vidéos par mois, pays et village grâce à leurs métadonnées. Glisse pour les trier dans des albums, filtre par date, lieu, appareil ou format, et transforme n'importe quelle sélection en vrais dossiers prêts pour Instagram.",
+        "ar": "معرض صور بألوان هادئة يرتّب صورك وفيديوهاتك حسب الشهر والبلد والقرية من بياناتها الخاصة. اسحب لفرزها في ألبومات، وصفِّها حسب التاريخ أو المكان أو الكاميرا أو الشكل، وحوّل أي اختيار إلى مجلدات حقيقية جاهزة لإنستغرام."
+      },
+      "changes": {
+        "en": [
+          "New Clean mode: swipe left to delete, right to keep, up to favourite, with space freed shown live",
+          "Smart clean: similar shots, screenshots, big videos, WhatsApp media, old downloads",
+          "Places fixed: locations are found again and appear while the scan runs; cleaner icon-based design"
+        ],
+        "fr": [
+          "Nouveau mode Nettoyer : glisse à gauche pour supprimer, à droite pour garder, vers le haut pour mettre en favori, avec l'espace libéré en direct",
+          "Nettoyage intelligent : photos similaires, captures d'écran, grosses vidéos, médias WhatsApp, anciens téléchargements",
+          "Lieux corrigés : les emplacements sont de nouveau détectés et apparaissent pendant l'analyse ; design plus clair avec des icônes"
+        ],
+        "ar": [
+          "وضع تنظيف جديد: اسحب يسارًا للحذف، يمينًا للإبقاء، وللأعلى للمفضلة، مع عرض المساحة المحرَّرة مباشرة",
+          "تنظيف ذكي: الصور المتشابهة، لقطات الشاشة، الفيديوهات الكبيرة، وسائط واتساب، التنزيلات القديمة",
+          "إصلاح الأماكن: عادت المواقع تُكتشف وتظهر أثناء الفحص، وتصميم أوضح بالأيقونات"
+        ]
+      },
+      "version": "3.3",
+      "versionCode": 9,
+      "size": 55,
+      "updated": "2026-12-03",
+      "package": "com.swipesort.app",
+      "apk": "https://github.com/SamahFarez/SwipeSort/releases/latest/download/SwipeSort.apk"
+    },
+    {
       "id": "fastabiqu-alkhayrat",
       "name": "Fastabiqu Al-Khayrat",
       "nameAr": "فاستبقوا الخيرات",
@@ -13,7 +99,7 @@
       "c1": "#F3D27A",
       "c2": "#0A1633",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Fastabiq/main/athar-icon.png?v=14",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Fastabiq/main/athar-icon.png?v=15",
       "tagline": {
         "en": "Race to good deeds with your friends",
         "fr": "Rivalisez de bonnes actions entre amis",
@@ -42,7 +128,7 @@
         ]
       },
       "version": "1.0",
-      "versionCode": 14,
+      "versionCode": 15,
       "size": 7,
       "updated": "2026-12-02",
       "package": "com.fastabiqu.app",
@@ -135,49 +221,6 @@
       "apk": "https://github.com/SamahFarez/My-Week/releases/latest/download/My-Week.apk"
     },
     {
-      "id": "swipesort",
-      "name": "SwipeSort",
-      "nameAr": "فرز الصور",
-      "cat": "other",
-      "c1": "#8CCBFF",
-      "c2": "#FF9CCB",
-      "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/SwipeSort/main/athar-icon.png?v=8",
-      "tagline": {
-        "en": "Your gallery, sorted one swipe at a time",
-        "fr": "Ta galerie, triée d'un simple glissement",
-        "ar": "معرضك مرتّب بسحبة واحدة"
-      },
-      "desc": {
-        "en": "A pastel gallery that groups your photos and videos by month, country and village using their own metadata. Swipe to sort them into albums, filter by date, place, camera or shape, and turn any selection into real folders ready for Instagram.",
-        "fr": "Une galerie pastel qui regroupe tes photos et vidéos par mois, pays et village grâce à leurs métadonnées. Glisse pour les trier dans des albums, filtre par date, lieu, appareil ou format, et transforme n'importe quelle sélection en vrais dossiers prêts pour Instagram.",
-        "ar": "معرض صور بألوان هادئة يرتّب صورك وفيديوهاتك حسب الشهر والبلد والقرية من بياناتها الخاصة. اسحب لفرزها في ألبومات، وصفِّها حسب التاريخ أو المكان أو الكاميرا أو الشكل، وحوّل أي اختيار إلى مجلدات حقيقية جاهزة لإنستغرام."
-      },
-      "changes": {
-        "en": [
-          "More reliable locations: reads GPS from HEIC photos and names places even without Google services",
-          "Photos without GPS get an estimated place from photos taken nearby in time, like Google Photos",
-          "Same signing key for every build: future updates install over the old version"
-        ],
-        "fr": [
-          "Lieux plus fiables : lecture du GPS des photos HEIC et noms des lieux même sans les services Google",
-          "Les photos sans GPS reçoivent un lieu estimé grâce aux photos prises au même moment, comme Google Photos",
-          "Même clé de signature à chaque build : les mises à jour s'installent par-dessus l'ancienne version"
-        ],
-        "ar": [
-          "أماكن أدقّ: قراءة الموقع من صور HEIC وتسمية الأماكن حتى بدون خدمات Google",
-          "الصور بدون موقع تحصل على مكان تقديري من الصور الملتقطة في نفس الوقت، مثل صور Google",
-          "نفس مفتاح التوقيع في كل إصدار: التحديثات القادمة تُثبَّت فوق النسخة القديمة"
-        ]
-      },
-      "version": "3.2",
-      "versionCode": 8,
-      "size": 54,
-      "updated": "2026-12-02",
-      "package": "com.swipesort.app",
-      "apk": "https://github.com/SamahFarez/SwipeSort/releases/latest/download/SwipeSort.apk"
-    },
-    {
       "id": "wird",
       "name": "Wird",
       "nameAr": "وِرْد",
@@ -185,7 +228,7 @@
       "c1": "#4E6B57",
       "c2": "#B0825A",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Wird-Duaa/main/athar-icon.png?v=6",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Wird-Duaa/main/athar-icon.png?v=7",
       "tagline": {
         "en": "Your daily duas after each prayer",
         "fr": "Tes duas quotidiennes après chaque prière",
@@ -198,23 +241,26 @@
       },
       "changes": {
         "en": [
+          "Ask for dua requests through any app (Share)",
           "Duas only: favorites with ♥, sorted by topic",
           "Undo after every tap, and Uncheck all",
           "New home screen, livelier colors, prayers for Palestine and Sudan"
         ],
         "fr": [
+          "Demande des duas via l'app de ton choix (Partager)",
           "Que des duas : favorites avec ♥, classées par thème",
           "Annuler après chaque appui, et Tout décocher",
           "Nouvel accueil, couleurs plus vives, duas pour la Palestine et le Soudan"
         ],
         "ar": [
+          "اطلب أدعية أحبتك عبر أي تطبيق (مشاركة)",
           "أدعية فقط: المفضلة بـ ♥ مرتّبة حسب الموضوع",
           "تراجع بعد كل لمسة، وإلغاء تحديد الكل",
           "واجهة جديدة وألوان أزهى، ودعاء لفلسطين والسودان"
         ]
       },
-      "version": "1.2",
-      "versionCode": 6,
+      "version": "1.2.1",
+      "versionCode": 7,
       "size": 5,
       "updated": "2026-12-02",
       "package": "com.wirddaily.app",
