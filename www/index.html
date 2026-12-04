@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Athar · أثر</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Athar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#082B30">
 <style>
 /* VOICE: calm, warm, simple — useful apps that leave a good trace (athar)
    IDEA: a lamp in its niche under a living sky; each app is a light you take home
@@ -129,6 +137,7 @@ h2{font-size:24px;margin:8px 2px 12px;font-weight:700;line-height:1.2}
 .news{margin:0;padding:0;list-style:none}
 .news li{font-size:15px;color:var(--mut);padding:3px 0}
 .news li::before{content:"✦ ";color:var(--flame)}
+.ghost.lk{display:inline-grid;place-items:center;text-decoration:none}
 .danger{display:block;width:100%;margin-top:16px;color:#c2452d;border-color:rgba(194,69,45,.35)}
 .permrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
 .permrow .btn{flex:none}
@@ -216,7 +225,7 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:linear-gradi
       <h3 class="tx" data-i="appearance"></h3>
       <div class="seg" id="modeSeg"><button data-mode="auto" data-i="auto"></button><button data-mode="light" data-i="light"></button><button data-mode="dark" data-i="dark"></button></div>
     </div>
-    <div class="panel">
+    <div class="panel" id="notifPanel">
       <h3 class="tx" data-i="notif"></h3>
       <p class="tx" data-i="notifP"></p>
       <div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-notif="1" data-i="on"></button><button data-notif="0" data-i="off"></button></div>
@@ -229,7 +238,8 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:linear-gradi
     <div class="panel">
       <h3 class="tx" data-i="howT"></h3>
       <ol class="steps" id="howSteps"></ol>
-      <div class="permrow"><span class="tx" data-i="permRow"></span><button class="btn" id="permBtn"></button></div>
+      <div class="permrow" id="permRow"><span class="tx" data-i="permRow"></span><button class="btn" id="permBtn"></button></div>
+      <button class="ghost" id="a2hsBtn" data-a2hs="" style="width:100%;margin-top:10px" hidden></button>
     </div>
     <div class="panel">
       <h3 class="tx" data-i="aboutT"></h3>
@@ -252,9 +262,20 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:linear-gradi
 <script>
 {
 /* ===== Filled in automatically by the GitHub build (do not edit) ===== */
-const OWNER = '__OWNER__', REPO = '__REPO__', BUILD = '__BUILD__';
+const OWNER0 = '__OWNER__', REPO0 = '__REPO__', BUILD = '__BUILD__';
+/* On the website (GitHub Pages: <owner>.github.io/<repo>/…) the names come from the address */
+const PAGES = /\.github\.io$/i.test(location.hostname) ? [location.hostname.split('.')[0], (location.pathname.split('/')[1] || '')] : null;
+const OWNER = !OWNER0.startsWith('__') ? OWNER0 : PAGES ? PAGES[0] : OWNER0;
+const REPO = !REPO0.startsWith('__') ? REPO0 : PAGES ? PAGES[1] : REPO0;
 const LIVE = !OWNER.startsWith('__');            // false = preview
 const GH = LIVE ? OWNER : 'YOUR-GITHUB-NAME', RP = LIVE ? REPO : 'athar-store';
+const UA = navigator.userAgent || '';
+const IOS = /iphone|ipad|ipod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const ANDROID = /android/i.test(UA);
+const STANDALONE = (() => { try{ return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }catch(e){ return false; } })();
+const IS_NATIVE = (() => { try{ return !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()); }catch(e){ return false; } })();
+/* WEB = the website version (iPhone, computers, Android browsers). In the preview, add #web to the address to see it. */
+const WEB = !IS_NATIVE && (PAGES !== null || location.hash === '#web');
 const CATALOG_URL = 'https://raw.githubusercontent.com/' + GH + '/' + RP + '/main/apps.json';
 // Always-fresh copy of the same file (the address above can serve an old copy for several minutes)
 const CATALOG_API = 'https://api.github.com/repos/' + GH + '/' + RP + '/contents/apps.json?ref=main';
@@ -273,7 +294,7 @@ const SAMPLE = {
      tagline:{en:'Memorize, listen & repeat, revise and track your hifz.', fr:'Mémorisez, écoutez et répétez, révisez et suivez votre hifz.', ar:'احفظ، استمع وردّد، راجع وتابع حفظك.'},
      desc:{en:'Your companion for memorizing the Quran: listen and repeat ayah by ayah, a mushaf page view, revision plans, coloring, adhkar with authentic sources and gentle reminders.', fr:'Votre compagnon pour mémoriser le Coran : écoute et répétition verset par verset, vue page du mushaf, plans de révision, coloriage, adhkar avec sources authentiques et rappels doux.', ar:'رفيقك لحفظ القرآن: استمع وردّد آية بآية، عرض صفحة المصحف، خطط المراجعة، التلوين، أذكار بمصادر صحيحة وتذكيرات لطيفة.'},
      changes:{en:['Side bubble reminders','Weather duas alert'], fr:['Rappels en bulle sur le côté','Alerte des duas de la météo'], ar:['تذكيرات بفقاعة جانبية','تنبيه أدعية الطقس']},
-     apk:'https://github.com/' + GH + '/quran-journey/releases/latest/download/quran-journey.apk'},
+     web:'https://example.org/quran-journey/', apk:'https://github.com/' + GH + '/quran-journey/releases/latest/download/quran-journey.apk'},
     {id:'fastabiqu', name:'Fastabiqu Alkhayrat', nameAr:'فاستبقوا الخيرات', cat:'quran', glyph:'trophy', c1:'#2b4c9b', c2:'#0f1a3d', version:'1.8', versionCode:38, size:8, updated:'2026-11-30',
      tagline:{en:'Good-deed challenges with friends and family.', fr:'Des défis de bonnes actions entre amis et en famille.', ar:'تحديات في أعمال الخير مع الأصدقاء والعائلة.'},
      desc:{en:'Create a challenge, invite people with a code, record your day and cheer each other on. Rankings, reminders, notifications and home-screen widgets.', fr:'Créez un défi, invitez avec un code, notez votre journée et encouragez-vous. Classements, rappels, notifications et widgets.', ar:'أنشئ تحديًا، ادعُ الآخرين برمز، سجّل يومك وشجّعوا بعضكم. ترتيب وتذكيرات وإشعارات وأدوات على الشاشة الرئيسية.'},
@@ -283,7 +304,7 @@ const SAMPLE = {
      tagline:{en:'Your daily duas and adhkar, one tap away.', fr:'Vos duas et adhkar du jour, en un geste.', ar:'أدعيتك وأذكارك اليومية بلمسة واحدة.'},
      desc:{en:'A calm daily routine of duas with counters and reminders.', fr:'Une routine quotidienne et apaisante de duas, avec compteurs et rappels.', ar:'ورد يومي هادئ من الأدعية مع عدّاد وتذكيرات.'},
      changes:{en:['First version'], fr:['Première version'], ar:['الإصدار الأول']},
-     apk:'https://github.com/' + GH + '/wird/releases/latest/download/wird.apk'},
+     web:'https://example.org/wird/', apk:'https://github.com/' + GH + '/wird/releases/latest/download/wird.apk'},
     {id:'my-week', name:'My Week', nameAr:'أسبوعي', cat:'plan', glyph:'calendar', c1:'#f39a4a', c2:'#d4552b', version:'1.1', versionCode:3, size:4, updated:'2026-11-15',
      tagline:{en:'Plan your week and tick off what matters.', fr:'Planifiez votre semaine et cochez l’essentiel.', ar:'خطّط لأسبوعك وأنجز ما يهمّ.'},
      desc:{en:'A simple weekly planner: tasks for each day, priorities and a clear view of the whole week.', fr:'Un planning simple : tâches par jour, priorités et une vue claire de toute la semaine.', ar:'مخطط أسبوعي بسيط: مهام لكل يوم، أولويات، ونظرة واضحة على الأسبوع كله.'},
@@ -308,7 +329,7 @@ const T = {
     aboutT:'About Athar', aboutP:'Athar (أثر) is the good trace we leave behind. These apps are made to be useful in daily life, and shared freely.', ver:'Version {v}',
     version:'Version', size:'Size', updatedL:'Updated', aboutApp:'About this app', news:'What’s new', forget:'I don’t have this app on my phone',
     gTitle:'Install {name}', gSub:'3 quick steps, only the first time', noShow:'Don’t show this again', download:'Download',
-    copied:'Link copied', copyFail:'Couldn’t copy the link', downloading:'Downloading {name}… open it to install', allGood:'Everything is up to date', guideOn:'The install guide will show again', mb:'{n} MB', notif:'Notifications', notifP:'Get a notification when a new app or an update comes out.', on:'On', off:'Off', newApp:'New app: {name}', newApps:'{n} new apps', newB:'New', updNotif:'Update available: {name}', tapSee:'Tap to see it', open:'Open', uninstall:'Uninstall', other:'Other', noApps:'No apps yet', noAppsS:'Connect to the internet to see the apps.', welcome:'Welcome to Athar', welcomeP:'Two quick permissions, only once:', permInstall:'Install apps', permInstallP:'Lets Athar install and update your apps.', permNotifP:'Tells you when a new app or an update comes out.', allow:'Allow', allowed:'Allowed', start:'Start', needInstall:'Athar needs your permission to install apps. Tap Allow, turn on “Allow from this source”, then come back.', dl:'Downloading {name}…', dlFail:'Download failed. Check your internet and try again.', confirmAndroid:'Android will ask you to confirm: tap Install.', permRow:'Permission to install apps', nNew:'New app in Athar: {name} · tap to see it', nNews:'{n} new apps in Athar · tap to see them', nUpd:'New update for {name} · tap to open Athar and install it', nStore:'A new version of Athar is ready · tap to install it', tFb:'Feedback', fbT:'Your feedback', fbP:'A suggestion, a problem, a review? Tell us: every message is read.', fbApp:'Which app?', fbOther:'Other / a new app idea', fbType:'What is it about?', ty_sugg:'Suggestion', ty_bug:'Problem', ty_review:'Review', ty_other:'Other', fbRate:'Your rating (optional)', fbMsg:'Your message', fbMsgPh:'Write here…', fbName:'Your name (optional)', fbContact:'Email or phone, if you want an answer (optional)', fbSendB:'Send', fbSending:'Sending…', fbThanks:'Thank you!', fbThanksP:'Your message was sent.', fbQueuedT:'Saved', fbQueued:'No internet right now: your message is saved and will be sent automatically.', fbNeed:'Please write your message.', fbAnother:'OK', fbNote:'Your name and contact are only used to answer you.'},
+    copied:'Link copied', copyFail:'Couldn’t copy the link', downloading:'Downloading {name}… open it to install', allGood:'Everything is up to date', guideOn:'The install guide will show again', mb:'{n} MB', notif:'Notifications', notifP:'Get a notification when a new app or an update comes out.', on:'On', off:'Off', newApp:'New app: {name}', newApps:'{n} new apps', newB:'New', updNotif:'Update available: {name}', tapSee:'Tap to see it', open:'Open', uninstall:'Uninstall', other:'Other', noApps:'No apps yet', noAppsS:'Connect to the internet to see the apps.', welcome:'Welcome to Athar', welcomeP:'Two quick permissions, only once:', permInstall:'Install apps', permInstallP:'Lets Athar install and update your apps.', permNotifP:'Tells you when a new app or an update comes out.', allow:'Allow', allowed:'Allowed', start:'Start', needInstall:'Athar needs your permission to install apps. Tap Allow, turn on “Allow from this source”, then come back.', dl:'Downloading {name}…', dlFail:'Download failed. Check your internet and try again.', confirmAndroid:'Android will ask you to confirm: tap Install.', permRow:'Permission to install apps', nNew:'New app in Athar: {name} · tap to see it', nNews:'{n} new apps in Athar · tap to see them', nUpd:'New update for {name} · tap to open Athar and install it', nStore:'A new version of Athar is ready · tap to install it', tFb:'Feedback', getAndroid:'Android app', androidOnly:'Android', openWeb:'Open', a2hsT:'Add to your home screen', a2hsP:'Use it like an app, with its own icon.', a2hsI1:'Open it in Safari.', a2hsI2:'Tap the Share button (the square with an arrow).', a2hsI3:'Choose “Add to Home Screen”, then “Add”.', a2hsA1:'Open it in Chrome.', a2hsA2:'Tap ⋮ (top right).', a2hsA3:'Choose “Add to Home screen” or “Install app”.', a2hsAthar:'Add Athar to your home screen', webNote:'Web version: some features (notifications, widgets) only work in the Android app.', webP:'Open the apps in your browser, or download the Android app.', gotIt:'OK', fbT:'Your feedback', fbP:'A suggestion, a problem, a review? Tell us: every message is read.', fbApp:'Which app?', fbOther:'Other / a new app idea', fbType:'What is it about?', ty_sugg:'Suggestion', ty_bug:'Problem', ty_review:'Review', ty_other:'Other', fbRate:'Your rating (optional)', fbMsg:'Your message', fbMsgPh:'Write here…', fbName:'Your name (optional)', fbContact:'Email or phone, if you want an answer (optional)', fbSendB:'Send', fbSending:'Sending…', fbThanks:'Thank you!', fbThanksP:'Your message was sent.', fbQueuedT:'Saved', fbQueued:'No internet right now: your message is saved and will be sent automatically.', fbNeed:'Please write your message.', fbAnother:'OK', fbNote:'Your name and contact are only used to answer you.'},
   fr:{slogan:'Des applis utiles pour chaque jour', refresh:'Chercher de nouvelles applis', search:'Rechercher une appli', all:'Tout', quran:'Coran & dhikr', plan:'Organisation', money:'Budget',
     online:'À jour · {n} applis', offline:'Pas d’internet · liste enregistrée', upN:'{n} mises à jour disponibles', up1:'1 mise à jour disponible',
     storeNew:'Nouvelle version d’Athar', storeNewS:'Touchez pour la télécharger', install:'Installer', update:'Mettre à jour', installed:'Installée',
@@ -320,7 +341,7 @@ const T = {
     aboutT:'À propos d’Athar', aboutP:'Athar (أثر), c’est la trace de bien que l’on laisse derrière soi. Ces applis sont faites pour être utiles au quotidien, et partagées gratuitement.', ver:'Version {v}',
     version:'Version', size:'Taille', updatedL:'Mise à jour', aboutApp:'À propos de l’appli', news:'Nouveautés', forget:'Je n’ai pas cette appli sur mon téléphone',
     gTitle:'Installer {name}', gSub:'3 étapes rapides, seulement la première fois', noShow:'Ne plus afficher', download:'Télécharger',
-    copied:'Lien copié', copyFail:'Impossible de copier le lien', downloading:'Téléchargement de {name}… ouvrez-le pour l’installer', allGood:'Tout est à jour', guideOn:'Le guide d’installation s’affichera à nouveau', mb:'{n} Mo', notif:'Notifications', notifP:'Recevez une notification quand une nouvelle appli ou une mise à jour sort.', on:'Activées', off:'Désactivées', newApp:'Nouvelle appli : {name}', newApps:'{n} nouvelles applis', newB:'Nouveau', updNotif:'Mise à jour disponible : {name}', tapSee:'Touchez pour la voir', open:'Ouvrir', uninstall:'Désinstaller', other:'Autres', noApps:'Pas encore d’applis', noAppsS:'Connectez-vous à internet pour voir les applis.', welcome:'Bienvenue sur Athar', welcomeP:'Deux autorisations rapides, une seule fois :', permInstall:'Installer des applis', permInstallP:'Permet à Athar d’installer et de mettre à jour vos applis.', permNotifP:'Vous prévient quand une nouvelle appli ou une mise à jour sort.', allow:'Autoriser', allowed:'Autorisé', start:'Commencer', needInstall:'Athar a besoin de votre autorisation pour installer des applis. Touchez Autoriser, activez « Autoriser cette source », puis revenez.', dl:'Téléchargement de {name}…', dlFail:'Le téléchargement a échoué. Vérifiez votre connexion et réessayez.', confirmAndroid:'Android va vous demander de confirmer : touchez Installer.', permRow:'Autorisation d’installer des applis', nNew:'Nouvelle appli dans Athar : {name} · touchez pour la voir', nNews:'{n} nouvelles applis dans Athar · touchez pour les voir', nUpd:'Nouvelle mise à jour pour {name} · touchez pour ouvrir Athar et l’installer', nStore:'Une nouvelle version d’Athar est prête · touchez pour l’installer', tFb:'Avis', fbT:'Votre avis', fbP:'Une suggestion, un problème, un avis ? Dites-le-nous : chaque message est lu.', fbApp:'Quelle appli ?', fbOther:'Autre / une idée de nouvelle appli', fbType:'C’est à propos de quoi ?', ty_sugg:'Suggestion', ty_bug:'Problème', ty_review:'Avis', ty_other:'Autre', fbRate:'Votre note (facultatif)', fbMsg:'Votre message', fbMsgPh:'Écrivez ici…', fbName:'Votre nom (facultatif)', fbContact:'E-mail ou téléphone, si vous voulez une réponse (facultatif)', fbSendB:'Envoyer', fbSending:'Envoi…', fbThanks:'Merci !', fbThanksP:'Votre message a bien été envoyé.', fbQueuedT:'Enregistré', fbQueued:'Pas d’internet pour l’instant : votre message est enregistré et partira automatiquement.', fbNeed:'Écrivez votre message.', fbAnother:'OK', fbNote:'Votre nom et votre contact servent seulement à vous répondre.'},
+    copied:'Lien copié', copyFail:'Impossible de copier le lien', downloading:'Téléchargement de {name}… ouvrez-le pour l’installer', allGood:'Tout est à jour', guideOn:'Le guide d’installation s’affichera à nouveau', mb:'{n} Mo', notif:'Notifications', notifP:'Recevez une notification quand une nouvelle appli ou une mise à jour sort.', on:'Activées', off:'Désactivées', newApp:'Nouvelle appli : {name}', newApps:'{n} nouvelles applis', newB:'Nouveau', updNotif:'Mise à jour disponible : {name}', tapSee:'Touchez pour la voir', open:'Ouvrir', uninstall:'Désinstaller', other:'Autres', noApps:'Pas encore d’applis', noAppsS:'Connectez-vous à internet pour voir les applis.', welcome:'Bienvenue sur Athar', welcomeP:'Deux autorisations rapides, une seule fois :', permInstall:'Installer des applis', permInstallP:'Permet à Athar d’installer et de mettre à jour vos applis.', permNotifP:'Vous prévient quand une nouvelle appli ou une mise à jour sort.', allow:'Autoriser', allowed:'Autorisé', start:'Commencer', needInstall:'Athar a besoin de votre autorisation pour installer des applis. Touchez Autoriser, activez « Autoriser cette source », puis revenez.', dl:'Téléchargement de {name}…', dlFail:'Le téléchargement a échoué. Vérifiez votre connexion et réessayez.', confirmAndroid:'Android va vous demander de confirmer : touchez Installer.', permRow:'Autorisation d’installer des applis', nNew:'Nouvelle appli dans Athar : {name} · touchez pour la voir', nNews:'{n} nouvelles applis dans Athar · touchez pour les voir', nUpd:'Nouvelle mise à jour pour {name} · touchez pour ouvrir Athar et l’installer', nStore:'Une nouvelle version d’Athar est prête · touchez pour l’installer', tFb:'Avis', getAndroid:'Appli Android', androidOnly:'Android', openWeb:'Ouvrir', a2hsT:'Ajouter à l’écran d’accueil', a2hsP:'Utilisez-la comme une appli, avec sa propre icône.', a2hsI1:'Ouvrez-la dans Safari.', a2hsI2:'Touchez le bouton Partager (le carré avec une flèche).', a2hsI3:'Choisissez « Sur l’écran d’accueil », puis « Ajouter ».', a2hsA1:'Ouvrez-la dans Chrome.', a2hsA2:'Touchez ⋮ (en haut à droite).', a2hsA3:'Choisissez « Ajouter à l’écran d’accueil » ou « Installer l’appli ».', a2hsAthar:'Ajoutez Athar à votre écran d’accueil', webNote:'Version web : certaines fonctions (notifications, widgets) ne marchent que dans l’appli Android.', webP:'Ouvrez les applis dans votre navigateur, ou téléchargez l’appli Android.', gotIt:'OK', fbT:'Votre avis', fbP:'Une suggestion, un problème, un avis ? Dites-le-nous : chaque message est lu.', fbApp:'Quelle appli ?', fbOther:'Autre / une idée de nouvelle appli', fbType:'C’est à propos de quoi ?', ty_sugg:'Suggestion', ty_bug:'Problème', ty_review:'Avis', ty_other:'Autre', fbRate:'Votre note (facultatif)', fbMsg:'Votre message', fbMsgPh:'Écrivez ici…', fbName:'Votre nom (facultatif)', fbContact:'E-mail ou téléphone, si vous voulez une réponse (facultatif)', fbSendB:'Envoyer', fbSending:'Envoi…', fbThanks:'Merci !', fbThanksP:'Votre message a bien été envoyé.', fbQueuedT:'Enregistré', fbQueued:'Pas d’internet pour l’instant : votre message est enregistré et partira automatiquement.', fbNeed:'Écrivez votre message.', fbAnother:'OK', fbNote:'Votre nom et votre contact servent seulement à vous répondre.'},
   ar:{slogan:'تطبيقات نافعة لكل يوم', refresh:'البحث عن تطبيقات جديدة', search:'ابحث عن تطبيق', all:'الكل', quran:'قرآن وأذكار', plan:'تنظيم', money:'ميزانية',
     online:'محدّث · {n} تطبيقات', offline:'لا يوجد إنترنت · القائمة المحفوظة', upN:'{n} تحديثات متوفرة', up1:'تحديث واحد متوفر',
     storeNew:'إصدار جديد من أثر', storeNewS:'اضغط لتحميله', install:'تثبيت', update:'تحديث', installed:'مثبّت',
@@ -332,7 +353,7 @@ const T = {
     aboutT:'عن أثر', aboutP:'الأثر هو الخير الذي نتركه خلفنا. صُنعت هذه التطبيقات لتنفع في الحياة اليومية، وتُشارَك مجانًا.', ver:'الإصدار {v}',
     version:'الإصدار', size:'الحجم', updatedL:'آخر تحديث', aboutApp:'عن التطبيق', news:'الجديد', forget:'هذا التطبيق ليس على هاتفي',
     gTitle:'تثبيت {name}', gSub:'٣ خطوات سريعة، في المرة الأولى فقط', noShow:'لا تُظهر هذا مجددًا', download:'تحميل',
-    copied:'تم نسخ الرابط', copyFail:'تعذّر نسخ الرابط', downloading:'جارٍ تحميل {name}… افتحه لتثبيته', allGood:'كل شيء محدّث', guideOn:'سيظهر دليل التثبيت مجددًا', mb:'{n} ميغا', notif:'الإشعارات', notifP:'يصلك إشعار عند صدور تطبيق جديد أو تحديث.', on:'مفعّلة', off:'متوقفة', newApp:'تطبيق جديد: {name}', newApps:'{n} تطبيقات جديدة', newB:'جديد', updNotif:'تحديث متوفر: {name}', tapSee:'اضغط لرؤيته', open:'فتح', uninstall:'إلغاء التثبيت', other:'أخرى', noApps:'لا توجد تطبيقات بعد', noAppsS:'اتصل بالإنترنت لرؤية التطبيقات.', welcome:'مرحبًا بك في أثر', welcomeP:'إذنان سريعان، مرة واحدة فقط:', permInstall:'تثبيت التطبيقات', permInstallP:'يسمح لأثر بتثبيت تطبيقاتك وتحديثها.', permNotifP:'يُعلمك عند صدور تطبيق جديد أو تحديث.', allow:'سماح', allowed:'تم السماح', start:'ابدأ', needInstall:'يحتاج أثر إلى إذنك لتثبيت التطبيقات. اضغط «سماح»، فعّل «السماح من هذا المصدر»، ثم ارجع.', dl:'جارٍ تحميل {name}…', dlFail:'فشل التحميل. تحقّق من الإنترنت وحاول مجددًا.', confirmAndroid:'سيطلب منك أندرويد التأكيد: اضغط «تثبيت».', permRow:'إذن تثبيت التطبيقات', nNew:'تطبيق جديد في أثر: {name} · اضغط لرؤيته', nNews:'{n} تطبيقات جديدة في أثر · اضغط لرؤيتها', nUpd:'تحديث جديد لتطبيق {name} · اضغط لفتح أثر وتثبيته', nStore:'إصدار جديد من أثر جاهز · اضغط لتثبيته', tFb:'رأيك', fbT:'شاركنا رأيك', fbP:'اقتراح أو مشكلة أو تقييم؟ أخبرنا، فكل رسالة تُقرأ.', fbApp:'أي تطبيق؟', fbOther:'آخر / فكرة تطبيق جديد', fbType:'ما موضوع رسالتك؟', ty_sugg:'اقتراح', ty_bug:'مشكلة', ty_review:'تقييم', ty_other:'أخرى', fbRate:'تقييمك (اختياري)', fbMsg:'رسالتك', fbMsgPh:'اكتب هنا…', fbName:'اسمك (اختياري)', fbContact:'بريدك أو هاتفك إن أردت ردًّا (اختياري)', fbSendB:'إرسال', fbSending:'جارٍ الإرسال…', fbThanks:'شكرًا لك!', fbThanksP:'وصلت رسالتك، جزاك الله خيرًا.', fbQueuedT:'تم الحفظ', fbQueued:'لا يوجد إنترنت الآن: حُفظت رسالتك وستُرسل تلقائيًا.', fbNeed:'اكتب رسالتك من فضلك.', fbAnother:'حسنًا', fbNote:'اسمك ووسيلة التواصل لا يُستعملان إلا للرد عليك.'}
+    copied:'تم نسخ الرابط', copyFail:'تعذّر نسخ الرابط', downloading:'جارٍ تحميل {name}… افتحه لتثبيته', allGood:'كل شيء محدّث', guideOn:'سيظهر دليل التثبيت مجددًا', mb:'{n} ميغا', notif:'الإشعارات', notifP:'يصلك إشعار عند صدور تطبيق جديد أو تحديث.', on:'مفعّلة', off:'متوقفة', newApp:'تطبيق جديد: {name}', newApps:'{n} تطبيقات جديدة', newB:'جديد', updNotif:'تحديث متوفر: {name}', tapSee:'اضغط لرؤيته', open:'فتح', uninstall:'إلغاء التثبيت', other:'أخرى', noApps:'لا توجد تطبيقات بعد', noAppsS:'اتصل بالإنترنت لرؤية التطبيقات.', welcome:'مرحبًا بك في أثر', welcomeP:'إذنان سريعان، مرة واحدة فقط:', permInstall:'تثبيت التطبيقات', permInstallP:'يسمح لأثر بتثبيت تطبيقاتك وتحديثها.', permNotifP:'يُعلمك عند صدور تطبيق جديد أو تحديث.', allow:'سماح', allowed:'تم السماح', start:'ابدأ', needInstall:'يحتاج أثر إلى إذنك لتثبيت التطبيقات. اضغط «سماح»، فعّل «السماح من هذا المصدر»، ثم ارجع.', dl:'جارٍ تحميل {name}…', dlFail:'فشل التحميل. تحقّق من الإنترنت وحاول مجددًا.', confirmAndroid:'سيطلب منك أندرويد التأكيد: اضغط «تثبيت».', permRow:'إذن تثبيت التطبيقات', nNew:'تطبيق جديد في أثر: {name} · اضغط لرؤيته', nNews:'{n} تطبيقات جديدة في أثر · اضغط لرؤيتها', nUpd:'تحديث جديد لتطبيق {name} · اضغط لفتح أثر وتثبيته', nStore:'إصدار جديد من أثر جاهز · اضغط لتثبيته', tFb:'رأيك', getAndroid:'تطبيق أندرويد', androidOnly:'أندرويد', openWeb:'فتح', a2hsT:'أضفه إلى الشاشة الرئيسية', a2hsP:'استعمله كتطبيق، بأيقونة خاصة به.', a2hsI1:'افتحه في متصفح Safari.', a2hsI2:'اضغط زر المشاركة (المربع والسهم).', a2hsI3:'اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».', a2hsA1:'افتحه في متصفح Chrome.', a2hsA2:'اضغط ⋮ (أعلى اليمين).', a2hsA3:'اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».', a2hsAthar:'أضف أثر إلى شاشتك الرئيسية', webNote:'نسخة الويب: بعض الميزات (الإشعارات، الأدوات) تعمل فقط في تطبيق أندرويد.', webP:'افتح التطبيقات في المتصفح، أو حمّل تطبيق أندرويد.', gotIt:'حسنًا', fbT:'شاركنا رأيك', fbP:'اقتراح أو مشكلة أو تقييم؟ أخبرنا، فكل رسالة تُقرأ.', fbApp:'أي تطبيق؟', fbOther:'آخر / فكرة تطبيق جديد', fbType:'ما موضوع رسالتك؟', ty_sugg:'اقتراح', ty_bug:'مشكلة', ty_review:'تقييم', ty_other:'أخرى', fbRate:'تقييمك (اختياري)', fbMsg:'رسالتك', fbMsgPh:'اكتب هنا…', fbName:'اسمك (اختياري)', fbContact:'بريدك أو هاتفك إن أردت ردًّا (اختياري)', fbSendB:'إرسال', fbSending:'جارٍ الإرسال…', fbThanks:'شكرًا لك!', fbThanksP:'وصلت رسالتك، جزاك الله خيرًا.', fbQueuedT:'تم الحفظ', fbQueued:'لا يوجد إنترنت الآن: حُفظت رسالتك وستُرسل تلقائيًا.', fbNeed:'اكتب رسالتك من فضلك.', fbAnother:'حسنًا', fbNote:'اسمك ووسيلة التواصل لا يُستعملان إلا للرد عليك.'}
 };
 const ATHAR_ICON = 'data:image/jpeg;base64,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';
 const CATS = ['all', 'quran', 'plan', 'money', 'other'];
@@ -390,7 +411,13 @@ async function refreshInstalled(){
 const ups = () => apps().filter(a => st(a) === 'up');
 const size = a => typeof a.size === 'number' ? t('mb', {n:a.size}) : esc(loc(a.size));
 const day = d => { try{ const x = new Date(d); if(isNaN(x)) return esc(d); return x.toLocaleDateString(lang === 'ar' ? 'ar-u-nu-latn' : lang, {day:'numeric', month:'short'}); }catch(e){ return esc(d); } };
-const shareLink = () => (cat.store && (cat.store.page || cat.store.apk)) || '';
+const sitePage = () => (cat.store && cat.store.page) || (PAGES ? location.origin + '/' + PAGES[1] + '/' : '');
+const shareLink = () => WEB ? sitePage() || location.href.split('#')[0] : (cat.store && cat.store.apk) || '';
+/* Share text: the Android link and the website link (for iPhone) */
+const shareMessage = () => {
+  const apk = cat.store && cat.store.apk, site = sitePage();
+  return t('shareMsg', {link:''}).replace(/[\s:：]+$/, '') + (apk ? '\nAndroid: ' + apk : '') + (site ? '\niPhone / web: ' + site : '');
+};
 
 /* Real app icon: "icon" in the list (a PNG link). Saved on the phone so it also shows offline. */
 const iconSrc = a => {
@@ -420,7 +447,14 @@ async function cacheIcons(){
   if(changed){ ls.set('at-icons', icons); render(); }
 }
 
+const webBtn = (a, wide) => {
+  const w = wide ? ' wide' : '';
+  if(/^https:\/\//.test(String(a.web || ''))) return '<a class="btn' + w + '" href="' + esc(a.web) + '" target="_blank" rel="noopener" data-weblink="1">' + t('openWeb') + '</a>';
+  if(ANDROID) return '<a class="btn' + w + '" href="' + esc(safeUrl(a.apk)) + '" data-weblink="1">' + t('download') + '</a>';
+  return '<button class="btn done' + w + '" data-open="' + esc(a.id) + '">' + t('androidOnly') + '</button>';
+};
 const btn = (a, wide) => {
+  if(WEB) return webBtn(a, wide);
   const s = st(a), w = wide ? ' wide' : '';
   if(busy === a.id) return '<button class="btn' + w + '" disabled>…</button>';
   if(s === 'ok') return NAT() && a.package ? '<button class="btn done' + w + '" data-launch="' + esc(a.id) + '">' + t('open') + '</button>'
@@ -453,7 +487,7 @@ function render(){
   $('status').innerHTML = src === 'online' ? '<span class="dot"></span><span class="tx">' + t('online', {n}) + '</span>'
     : '<span class="dot off"></span><span class="tx">' + t('offline') + '</span>';
   const u = ups();
-  const storeNew = cat.store && (+cat.store.versionCode || 0) > STORE_VERSION;
+  const storeNew = !WEB && cat.store && (+cat.store.versionCode || 0) > STORE_VERSION;
   const nw = apps().filter(a => fresh.includes(a.id));
   /* No orange banners: only the Update buttons. Athar's own update shows as a card with an Update button. */
   $('banner').innerHTML = '';
@@ -467,7 +501,10 @@ function render(){
     : !apps().length ? '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><b>' + t('noApps') + '</b>' + (src === 'online' ? '' : t('noAppsS')) + '</div>'
     : '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><b>' + t('noApp') + '</b>' + t('noAppS') + '</div>';
   renderFb();
-  $('howSteps').innerHTML = ['s1', 's2', 's3'].map(k => '<li><span class="tx">' + t(k) + '</span></li>').join('');
+  $('howSteps').innerHTML = (WEB ? (IOS ? ['a2hsI1', 'a2hsI2', 'a2hsI3'] : ['a2hsA1', 'a2hsA2', 'a2hsA3']) : ['s1', 's2', 's3']).map(k => '<li><span class="tx">' + t(k) + '</span></li>').join('');
+  $('notifPanel').hidden = WEB; $('permRow').hidden = WEB; $('a2hsBtn').hidden = !WEB || STANDALONE;
+  $('a2hsBtn').textContent = t('a2hsAthar');
+  document.querySelector('#v-set [data-i="howT"]').textContent = WEB ? t('a2hsT') : t('howT');
   $('ver').textContent = t('ver', {v:STORE_VERSION});
   const pb = $('permBtn'); pb.textContent = canInst ? '✓ ' + t('allowed') : t('allow'); pb.className = canInst ? 'btn done' : 'btn';
   for(const e of document.querySelectorAll('[data-lang]')) e.classList.toggle('on', e.dataset.lang === lang);
@@ -490,7 +527,22 @@ function detail(id){
     btn(a, true) +
     '<h4 class="tx">' + t('aboutApp') + '</h4><p class="tx">' + esc(loc(a.desc)) + '</p>' +
     (Array.isArray(ch) && ch.length ? '<h4 class="tx">' + t('news') + '</h4><ul class="news">' + ch.map(c => '<li class="tx">' + esc(c) + '</li>').join('') + '</ul>' : '') +
-    (st(a) !== 'new' ? '<button class="ghost danger" data-remove="' + esc(a.id) + '">' + t('uninstall') + '</button>' : ''));
+    (WEB ? webExtras(a) : st(a) !== 'new' ? '<button class="ghost danger" data-remove="' + esc(a.id) + '">' + t('uninstall') + '</button>' : ''));
+}
+function webExtras(a){
+  const hasWeb = /^https:\/\//.test(String(a.web || ''));
+  return '<div class="row" style="margin-top:14px">' +
+    (hasWeb ? '<button class="ghost" data-a2hs="' + esc(a.id) + '">' + t('a2hsT') + '</button>' : '') +
+    (hasWeb && /^https:\/\//.test(String(a.apk || '')) ? '<a class="ghost lk" href="' + esc(a.apk) + '">' + t('getAndroid') + '</a>' : '') + '</div>' +
+    (hasWeb ? '<p class="tx" style="font-size:13px;margin-top:10px">' + t('webNote') + '</p>' : '');
+}
+function a2hs(a){
+  const k = IOS ? ['a2hsI1', 'a2hsI2', 'a2hsI3'] : ['a2hsA1', 'a2hsA2', 'a2hsA3'];
+  const head = a ? '<div class="dh">' + icon(a, true) + '<div><h3 class="tx">' + t('a2hsT') + '</h3><div class="sm tx">' + esc(a.name) + '</div></div></div>'
+    : '<div class="wel"><div class="wlogo">أثر</div><h3 class="tx">' + t('a2hsAthar') + '</h3><p class="tx">' + t('a2hsP') + '</p></div>';
+  openSheet(head + '<ol class="steps">' + k.map(x => '<li><span class="tx">' + t(x) + '</span></li>').join('') + '</ol>' +
+    (a && a.web ? '<a class="btn wide" href="' + esc(a.web) + '" target="_blank" rel="noopener" style="margin-top:12px">' + t('openWeb') + ' ' + esc(a.name) + '</a>'
+      : '<button class="btn wide" data-close="1" style="margin-top:12px">' + t('gotIt') + '</button>'));
 }
 
 function welcome(){
@@ -644,6 +696,9 @@ document.addEventListener('click', e => {
   const sr = el.closest('[data-star]');
   if(sr){ const n = +sr.dataset.star; fb.rating = fb.rating === n ? 0 : n; saveFb(); renderFb(); return; }
   if(el.closest('[data-close]')){ closeSheet(); return; }
+  if(el.closest('[data-weblink]')){ e.stopPropagation(); return; }
+  const ah = el.closest('[data-a2hs]');
+  if(ah){ const a = apps().find(x => x.id === ah.dataset.a2hs); a2hs(a || null); return; }
   if(el === $('veil')) return closeSheet();
   const get = el.closest('[data-get]');
   if(get){ e.stopPropagation(); const a = apps().find(x => x.id === get.dataset.get); if(a) getApp(a); return; }
@@ -719,7 +774,7 @@ async function shareText(text){
   }catch(e){ if(e && e.name === 'AbortError') return false; }
   try{ await navigator.clipboard.writeText(text); toast(t('copied')); return true; }catch(e){ toast(t('copyFail')); return false; }
 }
-$('shareBtn').addEventListener('click', () => shareText(t('shareMsg', {link:shareLink()})));
+$('shareBtn').addEventListener('click', () => shareText(shareMessage()));
 
 /* ===== Feedback ===== */
 const FB_TYPES = ['sugg', 'bug', 'review', 'other'];
@@ -875,7 +930,8 @@ sizeSky();
 applyMode();
 render();
 if(!RM) requestAnimationFrame(drawSky);
-if(!ls.get('at-welcomed', 0)) welcome(); else ensureNotifPermission();
+if(WEB){ if(!STANDALONE && (IOS || ANDROID) && !ls.get('at-a2hs', 0)){ ls.set('at-a2hs', 1); a2hs(null); } }
+else if(!ls.get('at-welcomed', 0)) welcome(); else ensureNotifPermission();
 refreshInstalled();
 syncNative();
 refresh(false);
