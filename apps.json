@@ -1,6 +1,6 @@
 {
   "store": {
-    "versionCode": 12,
+    "versionCode": 13,
     "package": "com.athar.app",
     "apk": "https://github.com/SamahFarez/Athar-Store/releases/latest/download/athar.apk",
     "page": "https://samahfarez.github.io/Athar-Store/"
@@ -47,7 +47,7 @@
       "size": 6,
       "updated": "2026-12-04",
       "package": "com.hifzjourney.app",
-      "web": "https://samahfarez.github.io/Muddakir/www/",
+      "web": "https://samahfarez.github.io/Muddakir/",
       "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Muddakir.apk"
     },
     {
