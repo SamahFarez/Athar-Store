@@ -7,6 +7,53 @@
   },
   "apps": [
     {
+      "id": "glowly",
+      "name": "Lamsa",
+      "nameAr": "لمسة",
+      "cat": "other",
+      "c1": "#A3584D",
+      "c2": "#D6A28C",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Glowy/main/athar-icon.png?v=5",
+      "tagline": {
+        "en": "Track new skin and hair care products and know when to expect results",
+        "fr": "Suis tes nouveaux soins peau et cheveux et sache quand voir des résultats",
+        "ar": "تابعي منتجات البشرة والشعر الجديدة واعرفي متى تظهر النتائج"
+      },
+      "desc": {
+        "en": "Lamsa tracks every new skincare and haircare product: your daily routine in the right order, when first changes usually appear and when to judge it, with a history of past days and a photo journal. It also includes an illustrated beauty guide with ingredients, common concerns, warnings and simple medical explanations.",
+        "fr": "Lamsa suit chaque nouveau soin de peau ou de cheveux : ta routine du jour dans le bon ordre, quand les premiers changements apparaissent en général et quand faire le bilan, avec l’historique des jours passés et un journal photo. Il contient aussi un guide beauté illustré : ingrédients, problèmes fréquents, précautions et explications médicales simples.",
+        "ar": "يتابع تطبيق لمسة كل منتج جديد للعناية بالبشرة أو الشعر: روتينك اليومي بالترتيب الصحيح، ومتى يظهر أول تغيير عادةً ومتى يحين وقت التقييم، مع سجل الأيام السابقة ويوميات بالصور. ويضم أيضًا دليلًا مصوّرًا للجمال: المكوّنات والمشاكل الشائعة والتحذيرات وشروحات طبية مبسّطة."
+      },
+      "changes": {
+        "en": [
+          "New name: Lamsa",
+          "Routine steps in order, with Reorder",
+          "History of past days and usage calendar",
+          "Toners and more product types"
+        ],
+        "fr": [
+          "Nouveau nom : Lamsa",
+          "Étapes de routine dans l’ordre, avec Réordonner",
+          "Historique des jours passés et calendrier d’utilisation",
+          "Lotions toniques et nouveaux types de produits"
+        ],
+        "ar": [
+          "اسم جديد: لمسة",
+          "خطوات الروتين بالترتيب مع إمكانية إعادة الترتيب",
+          "سجل الأيام السابقة وتقويم الاستخدام",
+          "التونر وأنواع منتجات جديدة"
+        ]
+      },
+      "version": "1.1",
+      "versionCode": 5,
+      "size": 4,
+      "updated": "2026-12-04",
+      "package": "com.samahfarez.glowly",
+      "web": "",
+      "apk": "https://github.com/SamahFarez/Glowy/releases/latest/download/Glowy.apk"
+    },
+    {
       "id": "muddakir",
       "name": "Muddakir",
       "nameAr": "مُدَّكِر",
@@ -14,7 +61,7 @@
       "c1": "#8A5CDB",
       "c2": "#F4A9C8",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=27",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=29",
       "tagline": {
         "en": "Memorize the Quran, revise it, and remember Allah",
         "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
@@ -43,7 +90,7 @@
         ]
       },
       "version": "1.0",
-      "versionCode": 27,
+      "versionCode": 29,
       "size": 6,
       "updated": "2026-12-04",
       "package": "com.hifzjourney.app",
@@ -93,47 +140,6 @@
       "package": "com.fastabiqu.app",
       "web": "",
       "apk": "https://github.com/SamahFarez/Fastabiq/releases/latest/download/Fastabiq.apk"
-    },
-    {
-      "id": "glowly",
-      "name": "Glowly",
-      "nameAr": "غلولي",
-      "cat": "other",
-      "c1": "#A3584D",
-      "c2": "#D6A28C",
-      "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Glowy/main/athar-icon.png?v=2",
-      "tagline": {
-        "en": "Track new skin and hair care products and know when to expect results",
-        "fr": "Suis tes nouveaux soins peau et cheveux et sache quand voir des résultats",
-        "ar": "تابعي منتجات البشرة والشعر الجديدة واعرفي متى تظهر النتائج"
-      },
-      "desc": {
-        "en": "Glowly tracks every new skincare and haircare product: your daily routine, when first changes usually appear and when to judge it, with a photo journal to see your progress. It also includes an illustrated beauty guide with ingredients, common concerns, warnings and simple medical explanations.",
-        "fr": "Glowly suit chaque nouveau soin de peau ou de cheveux : ta routine du jour, quand les premiers changements apparaissent en général et quand faire le bilan, avec un journal photo pour voir tes progrès. Il contient aussi un guide beauté illustré : ingrédients, problèmes fréquents, précautions et explications médicales simples.",
-        "ar": "يتابع Glowly كل منتج جديد للعناية بالبشرة أو الشعر: روتينك اليومي، ومتى يظهر أول تغيير عادةً ومتى يحين وقت التقييم، مع يوميات بالصور لرؤية تقدّمك. ويضم أيضًا دليلًا مصوّرًا للجمال: المكوّنات والمشاكل الشائعة والتحذيرات وشروحات طبية مبسّطة."
-      },
-      "changes": {
-        "en": [
-          "First release",
-          "Illustrated beauty guide in Arabic, French and English"
-        ],
-        "fr": [
-          "Première version",
-          "Guide beauté illustré en arabe, français et anglais"
-        ],
-        "ar": [
-          "الإصدار الأول",
-          "دليل جمال مصوّر بالعربية والفرنسية والإنجليزية"
-        ]
-      },
-      "version": "1.0",
-      "versionCode": 2,
-      "size": 4,
-      "updated": "2026-12-03",
-      "package": "com.samahfarez.glowly",
-      "web": "",
-      "apk": "https://github.com/SamahFarez/Glowy/releases/latest/download/Glowy.apk"
     },
     {
       "id": "money-diary",
