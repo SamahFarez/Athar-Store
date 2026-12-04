@@ -83,8 +83,8 @@ for (const r of repos) {
       size: Math.max(1, Math.round(rel.asset.size / 1048576)),
       updated: rel.date,
       package: pkg,
-      // web version: "web" in athar.json, or GitHub Pages of the repo (Settings → Pages → main / root)
-      web: /^https:\/\//.test(a.web || '') ? a.web : (r.has_pages ? `https://${owner.toLowerCase()}.github.io/${r.name}/www/` : ''),
+      // web version: "web" in athar.json, or the repo's GitHub Pages site (published by its website.yml)
+      web: /^https:\/\//.test(a.web || '') ? a.web : (r.has_pages ? `https://${owner.toLowerCase()}.github.io/${r.name}/` : ''),
       apk: `https://github.com/${owner}/${r.name}/releases/latest/download/${rel.asset.name}`
     });
     console.log('✓', r.name, 'build', rel.vc, pkg ? '(' + pkg + ')' : '(no appId found)');
