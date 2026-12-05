@@ -1,6 +1,6 @@
 {
   "store": {
-    "versionCode": 17,
+    "versionCode": 18,
     "package": "com.athar.app",
     "apk": "https://github.com/SamahFarez/Athar-Store/releases/latest/download/athar.apk",
     "page": "https://samahfarez.github.io/Athar-Store/"
@@ -58,7 +58,7 @@
       "c1": "#8A5CDB",
       "c2": "#F4A9C8",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=43",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=44",
       "tagline": {
         "en": "Memorize the Quran, revise it, and remember Allah",
         "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
@@ -87,7 +87,7 @@
         ]
       },
       "version": "1.0",
-      "versionCode": 43,
+      "versionCode": 44,
       "size": 6,
       "updated": "2026-12-05",
       "package": "com.hifzjourney.app",
