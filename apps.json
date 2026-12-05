@@ -1,11 +1,99 @@
 {
   "store": {
-    "versionCode": 13,
+    "versionCode": 15,
     "package": "com.athar.app",
     "apk": "https://github.com/SamahFarez/Athar-Store/releases/latest/download/athar.apk",
     "page": "https://samahfarez.github.io/Athar-Store/"
   },
   "apps": [
+    {
+      "id": "fastabiqu-alkhayrat",
+      "name": "Fastabiqu Al-Khayrat",
+      "nameAr": "فاستبقوا الخيرات",
+      "cat": "quran",
+      "c1": "#F3D27A",
+      "c2": "#0A1633",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Fastabiq/main/athar-icon.png?v=20",
+      "tagline": {
+        "en": "Race to good deeds with your friends",
+        "fr": "Rivalisez de bonnes actions entre amis",
+        "ar": "تسابقوا في الخيرات مع أصدقائكم"
+      },
+      "desc": {
+        "en": "Create or join Islamic challenges with friends: Quran, prayer, fasting, dhikr and more. Log your day, cheer each other on and climb the weekly and monthly rankings, with Hijri dates and home-screen widgets.",
+        "fr": "Créez ou rejoignez des défis islamiques entre amis : Coran, prière, jeûne, dhikr et plus encore. Notez votre journée, encouragez-vous et grimpez dans les classements de la semaine et du mois, avec les dates hégiriennes et des widgets.",
+        "ar": "أنشئ تحديات إسلامية مع أصدقائك أو انضم إليها: القرآن والصلاة والصيام والذكر وغيرها. سجّل يومك وشجّعوا بعضكم وتقدّموا في ترتيب الأسبوع والشهر، مع التاريخ الهجري وأدوات الشاشة الرئيسية."
+      },
+      "changes": {
+        "en": [
+          "Notifications tab with in-app invites you can accept or decline",
+          "Friends-only challenges and quantity challenges",
+          "Living night sky with shooting stars"
+        ],
+        "fr": [
+          "Onglet notifications avec invitations à accepter ou refuser",
+          "Défis réservés aux amis et défis par quantité",
+          "Ciel nocturne animé avec étoiles filantes"
+        ],
+        "ar": [
+          "تبويب الإشعارات مع دعوات يمكنك قبولها أو رفضها",
+          "تحديات للأصدقاء فقط وتحديات بالكمية",
+          "سماء ليلية حيّة مع شهب"
+        ]
+      },
+      "version": "1.0",
+      "versionCode": 20,
+      "size": 7,
+      "updated": "2026-12-05",
+      "package": "com.fastabiqu.app",
+      "web": "https://samahfarez.github.io/Fastabiq/",
+      "apk": "https://github.com/SamahFarez/Fastabiq/releases/latest/download/Fastabiq.apk"
+    },
+    {
+      "id": "muddakir",
+      "name": "Muddakir",
+      "nameAr": "مُدَّكِر",
+      "cat": "quran",
+      "c1": "#8A5CDB",
+      "c2": "#F4A9C8",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=31",
+      "tagline": {
+        "en": "Memorize the Quran, revise it, and remember Allah",
+        "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
+        "ar": "احفظ القرآن وراجعه واذكر الله"
+      },
+      "desc": {
+        "en": "Track your Quran memorization with a heart that fills with light and 114 surahs to colour in. Listen and repeat after your favourite reciter with the mushaf page and tafsir, revise with a daily plan, and keep authentic adhkar with gentle reminders.",
+        "fr": "Suivez votre mémorisation du Coran avec un cœur qui se remplit de lumière et 114 sourates à colorier. Écoutez et répétez après votre récitant préféré avec la page du mushaf et le tafsir, révisez avec un plan quotidien, et gardez des adhkar authentiques avec de doux rappels.",
+        "ar": "تابع حفظك للقرآن بقلب يمتلئ نورًا و١١٤ سورة تلوّنها. استمع وردّد خلف قارئك المفضل مع صفحة المصحف والتفسير، وراجع بخطة يومية، وحافظ على الأذكار الصحيحة مع تذكيرات لطيفة."
+      },
+      "changes": {
+        "en": [
+          "New name and icon: Muddakir",
+          "Welcome screens, My hifz page with surahs and juz, notification bell",
+          "Full adhkar in Hisn al-Muslim order, tafsir and word meanings while listening"
+        ],
+        "fr": [
+          "Nouveau nom et nouvelle icône : Muddakir",
+          "Écrans d'accueil, page Mon hifz avec sourates et juz, cloche de notifications",
+          "Adhkar complets dans l'ordre de Hisn al-Muslim, tafsir et sens des mots pendant l'écoute"
+        ],
+        "ar": [
+          "اسم وأيقونة جديدان: مُدَّكِر",
+          "شاشات ترحيب، وصفحة حفظي بالسور والأجزاء، وجرس الإشعارات",
+          "الأذكار كاملة بترتيب حصن المسلم، والتفسير ومعاني الكلمات أثناء الاستماع"
+        ]
+      },
+      "version": "1.0",
+      "versionCode": 31,
+      "size": 6,
+      "updated": "2026-12-05",
+      "package": "com.hifzjourney.app",
+      "web": "https://samahfarez.github.io/Muddakir/",
+      "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Muddakir.apk"
+    },
     {
       "id": "glowly",
       "name": "Lamsa",
@@ -52,94 +140,6 @@
       "package": "com.samahfarez.glowly",
       "web": "",
       "apk": "https://github.com/SamahFarez/Glowy/releases/latest/download/Glowy.apk"
-    },
-    {
-      "id": "muddakir",
-      "name": "Muddakir",
-      "nameAr": "مُدَّكِر",
-      "cat": "quran",
-      "c1": "#8A5CDB",
-      "c2": "#F4A9C8",
-      "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=29",
-      "tagline": {
-        "en": "Memorize the Quran, revise it, and remember Allah",
-        "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
-        "ar": "احفظ القرآن وراجعه واذكر الله"
-      },
-      "desc": {
-        "en": "Track your Quran memorization with a heart that fills with light and 114 surahs to colour in. Listen and repeat after your favourite reciter with the mushaf page and tafsir, revise with a daily plan, and keep authentic adhkar with gentle reminders.",
-        "fr": "Suivez votre mémorisation du Coran avec un cœur qui se remplit de lumière et 114 sourates à colorier. Écoutez et répétez après votre récitant préféré avec la page du mushaf et le tafsir, révisez avec un plan quotidien, et gardez des adhkar authentiques avec de doux rappels.",
-        "ar": "تابع حفظك للقرآن بقلب يمتلئ نورًا و١١٤ سورة تلوّنها. استمع وردّد خلف قارئك المفضل مع صفحة المصحف والتفسير، وراجع بخطة يومية، وحافظ على الأذكار الصحيحة مع تذكيرات لطيفة."
-      },
-      "changes": {
-        "en": [
-          "New name and icon: Muddakir",
-          "Welcome screens, My hifz page with surahs and juz, notification bell",
-          "Full adhkar in Hisn al-Muslim order, tafsir and word meanings while listening"
-        ],
-        "fr": [
-          "Nouveau nom et nouvelle icône : Muddakir",
-          "Écrans d'accueil, page Mon hifz avec sourates et juz, cloche de notifications",
-          "Adhkar complets dans l'ordre de Hisn al-Muslim, tafsir et sens des mots pendant l'écoute"
-        ],
-        "ar": [
-          "اسم وأيقونة جديدان: مُدَّكِر",
-          "شاشات ترحيب، وصفحة حفظي بالسور والأجزاء، وجرس الإشعارات",
-          "الأذكار كاملة بترتيب حصن المسلم، والتفسير ومعاني الكلمات أثناء الاستماع"
-        ]
-      },
-      "version": "1.0",
-      "versionCode": 29,
-      "size": 6,
-      "updated": "2026-12-04",
-      "package": "com.hifzjourney.app",
-      "web": "https://samahfarez.github.io/Muddakir/",
-      "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Muddakir.apk"
-    },
-    {
-      "id": "fastabiqu-alkhayrat",
-      "name": "Fastabiqu Al-Khayrat",
-      "nameAr": "فاستبقوا الخيرات",
-      "cat": "quran",
-      "c1": "#F3D27A",
-      "c2": "#0A1633",
-      "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Fastabiq/main/athar-icon.png?v=16",
-      "tagline": {
-        "en": "Race to good deeds with your friends",
-        "fr": "Rivalisez de bonnes actions entre amis",
-        "ar": "تسابقوا في الخيرات مع أصدقائكم"
-      },
-      "desc": {
-        "en": "Create or join Islamic challenges with friends: Quran, prayer, fasting, dhikr and more. Log your day, cheer each other on and climb the weekly and monthly rankings, with Hijri dates and home-screen widgets.",
-        "fr": "Créez ou rejoignez des défis islamiques entre amis : Coran, prière, jeûne, dhikr et plus encore. Notez votre journée, encouragez-vous et grimpez dans les classements de la semaine et du mois, avec les dates hégiriennes et des widgets.",
-        "ar": "أنشئ تحديات إسلامية مع أصدقائك أو انضم إليها: القرآن والصلاة والصيام والذكر وغيرها. سجّل يومك وشجّعوا بعضكم وتقدّموا في ترتيب الأسبوع والشهر، مع التاريخ الهجري وأدوات الشاشة الرئيسية."
-      },
-      "changes": {
-        "en": [
-          "Notifications tab with in-app invites you can accept or decline",
-          "Friends-only challenges and quantity challenges",
-          "Living night sky with shooting stars"
-        ],
-        "fr": [
-          "Onglet notifications avec invitations à accepter ou refuser",
-          "Défis réservés aux amis et défis par quantité",
-          "Ciel nocturne animé avec étoiles filantes"
-        ],
-        "ar": [
-          "تبويب الإشعارات مع دعوات يمكنك قبولها أو رفضها",
-          "تحديات للأصدقاء فقط وتحديات بالكمية",
-          "سماء ليلية حيّة مع شهب"
-        ]
-      },
-      "version": "1.0",
-      "versionCode": 16,
-      "size": 7,
-      "updated": "2026-12-03",
-      "package": "com.fastabiqu.app",
-      "web": "",
-      "apk": "https://github.com/SamahFarez/Fastabiq/releases/latest/download/Fastabiq.apk"
     },
     {
       "id": "money-diary",
