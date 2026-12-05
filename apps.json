@@ -14,7 +14,7 @@
       "c1": "#F3D27A",
       "c2": "#0A1633",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Fastabiq/main/athar-icon.png?v=22",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Fastabiq/main/athar-icon.png?v=23",
       "tagline": {
         "en": "Race to good deeds with your friends",
         "fr": "Rivalisez de bonnes actions entre amis",
@@ -43,7 +43,7 @@
         ]
       },
       "version": "1.0",
-      "versionCode": 22,
+      "versionCode": 23,
       "size": 7,
       "updated": "2026-12-05",
       "package": "com.fastabiqu.app",
@@ -58,7 +58,7 @@
       "c1": "#8A5CDB",
       "c2": "#F4A9C8",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=44",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=48",
       "tagline": {
         "en": "Memorize the Quran, revise it, and remember Allah",
         "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
@@ -87,12 +87,56 @@
         ]
       },
       "version": "1.0",
-      "versionCode": 44,
+      "versionCode": 48,
       "size": 6,
       "updated": "2026-12-05",
       "package": "com.hifzjourney.app",
       "web": "https://samahfarez.github.io/Muddakir/",
       "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Muddakir.apk"
+    },
+    {
+      "id": "my-week",
+      "name": "Sa'y",
+      "nameAr": "سعي",
+      "cat": "plan",
+      "c1": "#F3C6F0",
+      "c2": "#121A44",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Sa-y/main/athar-icon.png?v=19",
+      "tagline": {
+        "en": "Your weekly to-do notebook, sorted by priority",
+        "fr": "Ton carnet de tâches de la semaine, trié par priorité",
+        "ar": "دفتر مهامك الأسبوعي، مرتب حسب الأولوية"
+      },
+      "desc": {
+        "en": "Write down everything for the week, then place each task on a day. Sort by urgent and important, tick tasks off, and push the rest to another day. Also includes a shopping list by category and a New experiences tracker with XP and levels.",
+        "fr": "Note tout ce que tu as à faire cette semaine, puis place chaque tâche sur un jour. Trie par urgent et important, coche ce qui est fait et reporte le reste à un autre jour. Inclut aussi une liste de courses par catégorie et un suivi des nouvelles expériences avec XP et niveaux.",
+        "ar": "اكتب كل ما عليك هذا الأسبوع، ثم ضع كل مهمة في يومها. رتّب حسب العاجل والمهم، وأشّر على ما أنجزته، وأجّل الباقي ليوم آخر. يضم أيضًا قائمة مشتريات حسب الفئة ومتابعة للتجارب الجديدة بنقاط الخبرة والمستويات."
+      },
+      "changes": {
+        "en": [
+          "New Habits tracker with streaks, weekly goals and a 5-week view",
+          "Compact top bar with a clear Settings button",
+          "Settings grouped into simple sections"
+        ],
+        "fr": [
+          "Nouveau suivi d'habitudes avec séries, objectifs par semaine et vue sur 5 semaines",
+          "Barre du haut compacte avec un bouton Réglages bien visible",
+          "Réglages rangés en sections simples"
+        ],
+        "ar": [
+          "متتبّع عادات جديد مع السلاسل والأهداف الأسبوعية وعرض لخمسة أسابيع",
+          "شريط علوي أصغر مع زر إعدادات واضح",
+          "الإعدادات مرتبة في أقسام بسيطة"
+        ]
+      },
+      "version": "1.2",
+      "versionCode": 19,
+      "size": 4,
+      "updated": "2026-12-05",
+      "package": "com.myweek.notebook",
+      "web": "",
+      "apk": "https://github.com/SamahFarez/Sa-y/releases/latest/download/Sa-y.apk"
     },
     {
       "id": "glowly",
@@ -228,50 +272,6 @@
       "package": "com.swipesort.app",
       "web": "",
       "apk": "https://github.com/SamahFarez/SwipeSort/releases/latest/download/SwipeSort.apk"
-    },
-    {
-      "id": "my-week",
-      "name": "Sa'y",
-      "nameAr": "سعي",
-      "cat": "plan",
-      "c1": "#F3C6F0",
-      "c2": "#121A44",
-      "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/My-Week/main/athar-icon.png?v=18",
-      "tagline": {
-        "en": "Your weekly to-do notebook, sorted by priority",
-        "fr": "Ton carnet de tâches de la semaine, trié par priorité",
-        "ar": "دفتر مهامك الأسبوعي، مرتب حسب الأولوية"
-      },
-      "desc": {
-        "en": "Write down everything for the week, then place each task on a day. Sort by urgent and important, tick tasks off, and push the rest to another day. Also includes a shopping list by category and a New experiences tracker with XP and levels.",
-        "fr": "Note tout ce que tu as à faire cette semaine, puis place chaque tâche sur un jour. Trie par urgent et important, coche ce qui est fait et reporte le reste à un autre jour. Inclut aussi une liste de courses par catégorie et un suivi des nouvelles expériences avec XP et niveaux.",
-        "ar": "اكتب كل ما عليك هذا الأسبوع، ثم ضع كل مهمة في يومها. رتّب حسب العاجل والمهم، وأشّر على ما أنجزته، وأجّل الباقي ليوم آخر. يضم أيضًا قائمة مشتريات حسب الفئة ومتابعة للتجارب الجديدة بنقاط الخبرة والمستويات."
-      },
-      "changes": {
-        "en": [
-          "New name and logo: سعي in Ruqaa calligraphy",
-          "Soft moving background with stars",
-          "Clearer add bar with priority icons"
-        ],
-        "fr": [
-          "Nouveau nom et logo : سعي en calligraphie Ruqaa",
-          "Fond animé tout doux avec des étoiles",
-          "Barre d'ajout plus claire avec des icônes de priorité"
-        ],
-        "ar": [
-          "اسم وشعار جديدان: سعي بخط الرقعة",
-          "خلفية متحركة هادئة مع نجوم",
-          "شريط إضافة أوضح مع أيقونات الأولوية"
-        ]
-      },
-      "version": "1.1",
-      "versionCode": 18,
-      "size": 4,
-      "updated": "2026-12-02",
-      "package": "com.myweek.notebook",
-      "web": "",
-      "apk": "https://github.com/SamahFarez/My-Week/releases/latest/download/My-Week.apk"
     },
     {
       "id": "wird",
