@@ -41,10 +41,10 @@ public class AtharWorker extends Worker {
 
     public static void schedule(Context ctx) {
         Constraints cons = new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build();
-        PeriodicWorkRequest req = new PeriodicWorkRequest.Builder(AtharWorker.class, 30, TimeUnit.MINUTES)
+        PeriodicWorkRequest req = new PeriodicWorkRequest.Builder(AtharWorker.class, 15, TimeUnit.MINUTES)
             .setConstraints(cons)
             .build();
-        // UPDATE: phones that had the old 3-hour check switch to the new 30-minute check
+        // UPDATE: phones that had an older schedule switch to this one (15 min = Android minimum)
         WorkManager.getInstance(ctx).enqueueUniquePeriodicWork("athar_check", ExistingPeriodicWorkPolicy.UPDATE, req);
     }
 

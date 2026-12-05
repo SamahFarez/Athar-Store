@@ -206,6 +206,76 @@ public class AtharPlugin extends Plugin {
         }).start();
     }
 
+    /** Phone maker and whether Athar may run in the background without battery limits. */
+    @PluginMethod
+    public void background(PluginCall call) {
+        JSObject r = new JSObject();
+        boolean ok = true;
+        try {
+            if (Build.VERSION.SDK_INT >= 23) {
+                android.os.PowerManager pm = (android.os.PowerManager) getContext().getSystemService(Context.POWER_SERVICE);
+                ok = pm != null && pm.isIgnoringBatteryOptimizations(getContext().getPackageName());
+            }
+        } catch (Exception ignored) {
+        }
+        r.put("battery", ok);
+        r.put("maker", String.valueOf(Build.MANUFACTURER).toLowerCase());
+        call.resolve(r);
+    }
+
+    /** Asks Android to let Athar run without battery limits (one system dialog). */
+    @PluginMethod
+    public void askBattery(PluginCall call) {
+        try {
+            Intent i = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getContext().getPackageName()));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            try {
+                Intent i = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(i);
+                call.resolve();
+            } catch (Exception e2) {
+                call.reject(String.valueOf(e2.getMessage()));
+            }
+        }
+    }
+
+    /** Opens the "Autostart" screen on Xiaomi / Poco / Redmi and similar phones (or the app's settings). */
+    @PluginMethod
+    public void openAutostart(PluginCall call) {
+        String[][] screens = {
+            {"com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"},
+            {"com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"},
+            {"com.oppo.safe", "com.oppo.safe.permission.startup.StartupAppListActivity"},
+            {"com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"},
+            {"com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"},
+            {"com.letv.android.letvsafe", "com.letv.android.letvsafe.AutobootManageActivity"},
+            {"com.asus.mobilemanager", "com.asus.mobilemanager.MainActivity"}
+        };
+        for (String[] s : screens) {
+            try {
+                Intent i = new Intent();
+                i.setComponent(new android.content.ComponentName(s[0], s[1]));
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(i);
+                call.resolve();
+                return;
+            } catch (Exception ignored) {
+            }
+        }
+        try {
+            Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getContext().getPackageName()));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject(String.valueOf(e.getMessage()));
+        }
+    }
+
     /** What the background check already announced (so Athar doesn't announce it twice). */
     @PluginMethod
     public void getState(PluginCall call) {

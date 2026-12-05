@@ -40,6 +40,7 @@ const perms = [
   'android.permission.REQUEST_DELETE_PACKAGES',
   'android.permission.QUERY_ALL_PACKAGES',
   'android.permission.POST_NOTIFICATIONS',
+  'android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS',
   'android.permission.INTERNET'
 ];
 for (const p of perms) {
