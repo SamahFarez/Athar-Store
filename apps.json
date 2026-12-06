@@ -1,11 +1,105 @@
 {
   "store": {
-    "versionCode": 18,
+    "versionCode": 19,
     "package": "com.athar.app",
     "apk": "https://github.com/SamahFarez/Athar-Store/releases/latest/download/athar.apk",
     "page": "https://samahfarez.github.io/Athar-Store/"
   },
   "apps": [
+    {
+      "id": "muddakir",
+      "name": "Muddakir",
+      "nameAr": "مُدَّكِر",
+      "cat": "quran",
+      "c1": "#8A5CDB",
+      "c2": "#F4A9C8",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=56",
+      "tagline": {
+        "en": "Memorize the Quran, revise it, and remember Allah",
+        "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
+        "ar": "احفظ القرآن وراجعه واذكر الله"
+      },
+      "desc": {
+        "en": "Track your Quran memorization with a heart that fills with light and 114 surahs to colour in. Listen and repeat after your favourite reciter with the mushaf page and tafsir, revise with a daily plan, and keep authentic adhkar with gentle reminders.",
+        "fr": "Suivez votre mémorisation du Coran avec un cœur qui se remplit de lumière et 114 sourates à colorier. Écoutez et répétez après votre récitant préféré avec la page du mushaf et le tafsir, révisez avec un plan quotidien, et gardez des adhkar authentiques avec de doux rappels.",
+        "ar": "تابع حفظك للقرآن بقلب يمتلئ نورًا و١١٤ سورة تلوّنها. استمع وردّد خلف قارئك المفضل مع صفحة المصحف والتفسير، وراجع بخطة يومية، وحافظ على الأذكار الصحيحة مع تذكيرات لطيفة."
+      },
+      "changes": {
+        "en": [
+          "New Quran tab: real mushaf pages (Hafs or Warsh), tafsir, reasons of revelation, scientific miracles, named bookmarks and offline reading",
+          "Daily wird: the app asks if you read today, saves the page where you stopped and reminds you",
+          "Write your questions and reflections on any ayah, and find answers",
+          "Morning adhkar in your order, short or full, with sources in your language",
+          "Clearer home page, 5 colour themes, and new widgets: daily wird, listen to the Quran, daily reminder"
+        ],
+        "fr": [
+          "Nouvel onglet Coran : vraies pages de mushaf (Hafs ou Warsh), tafsir, causes de la révélation, miracles scientifiques, marque-pages nommés et lecture hors ligne",
+          "Wird quotidien : l'app vous demande si vous avez lu, enregistre la page où vous vous êtes arrêté et vous le rappelle",
+          "Écrivez vos questions et réflexions sur chaque verset, et trouvez des réponses",
+          "Adhkar du matin dans votre ordre, version courte ou complète, avec les sources dans votre langue",
+          "Accueil plus clair, 5 thèmes de couleurs, et nouveaux widgets : wird quotidien, écoute du Coran, rappel du jour"
+        ],
+        "ar": [
+          "تبويب جديد للقرآن: صفحات مصحف حقيقية (حفص أو ورش)، مع التفسير وأسباب النزول والإعجاز العلمي، وعلامات مسمّاة، وقراءة دون اتصال",
+          "الورد اليومي: يسألك التطبيق إن قرأت اليوم، ويحفظ الصفحة التي توقفت عندها ويذكّرك بها",
+          "اكتب أسئلتك وخواطرك على كل آية، وابحث عن أجوبتها",
+          "أذكار الصباح بترتيبك، مختصرة أو كاملة، مع المصادر بلغتك",
+          "صفحة رئيسية أوضح، و٥ ألوان للتطبيق، وأدوات جديدة: الورد اليومي، الاستماع إلى القرآن، تذكير اليوم"
+        ]
+      },
+      "version": "2.0",
+      "versionCode": 56,
+      "size": 5.8,
+      "updated": "2026-12-06",
+      "package": "com.hifzjourney.app",
+      "web": "https://samahfarez.github.io/Muddakir/",
+      "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Muddakir.apk"
+    },
+    {
+      "id": "my-week",
+      "name": "Sa'y",
+      "nameAr": "سعي",
+      "cat": "plan",
+      "c1": "#F3C6F0",
+      "c2": "#121A44",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Sa-y/main/athar-icon.png?v=23",
+      "tagline": {
+        "en": "Your weekly to-do notebook, sorted by priority",
+        "fr": "Ton carnet de tâches de la semaine, trié par priorité",
+        "ar": "دفتر مهامك الأسبوعي، مرتب حسب الأولوية"
+      },
+      "desc": {
+        "en": "Write down everything for the week, then place each task on a day. Sort by urgent and important, tick tasks off, and push the rest to another day. Also includes a shopping list by category and a New experiences tracker with XP and levels.",
+        "fr": "Note tout ce que tu as à faire cette semaine, puis place chaque tâche sur un jour. Trie par urgent et important, coche ce qui est fait et reporte le reste à un autre jour. Inclut aussi une liste de courses par catégorie et un suivi des nouvelles expériences avec XP et niveaux.",
+        "ar": "اكتب كل ما عليك هذا الأسبوع، ثم ضع كل مهمة في يومها. رتّب حسب العاجل والمهم، وأشّر على ما أنجزته، وأجّل الباقي ليوم آخر. يضم أيضًا قائمة مشتريات حسب الفئة ومتابعة للتجارب الجديدة بنقاط الخبرة والمستويات."
+      },
+      "changes": {
+        "en": [
+          "5 themes: pink & purple, ocean blue, mint green, coffee brown, graphite gray",
+          "Now in English, French and Arabic, with a full right-to-left layout in Arabic",
+          "Swipe left or right to move between Week, Habits, To buy and New exp"
+        ],
+        "fr": [
+          "5 thèmes : rose et violet, bleu océan, vert menthe, brun café, gris graphite",
+          "Disponible en anglais, français et arabe, avec une mise en page de droite à gauche en arabe",
+          "Glisse à gauche ou à droite pour passer de Semaine à Habitudes, À acheter et Nouvelles expériences"
+        ],
+        "ar": [
+          "5 مظاهر: وردي وبنفسجي، أزرق محيطي، أخضر نعناعي، بني قهوة، رمادي",
+          "متوفر بالعربية والفرنسية والإنجليزية، مع اتجاه كامل من اليمين إلى اليسار بالعربية",
+          "اسحب يمينًا أو يسارًا للتنقل بين الأسبوع والعادات والمشتريات والتجارب"
+        ]
+      },
+      "version": "1.3",
+      "versionCode": 23,
+      "size": 4.1,
+      "updated": "2026-12-06",
+      "package": "com.myweek.notebook",
+      "web": "",
+      "apk": "https://github.com/SamahFarez/Sa-y/releases/latest/download/Sa-y.apk"
+    },
     {
       "id": "fastabiqu-alkhayrat",
       "name": "Fastabiqu Al-Khayrat",
@@ -44,99 +138,11 @@
       },
       "version": "1.0",
       "versionCode": 23,
-      "size": 7,
+      "size": 7.4,
       "updated": "2026-12-05",
       "package": "com.fastabiqu.app",
       "web": "https://samahfarez.github.io/Fastabiq/",
       "apk": "https://github.com/SamahFarez/Fastabiq/releases/latest/download/Fastabiq.apk"
-    },
-    {
-      "id": "muddakir",
-      "name": "Muddakir",
-      "nameAr": "مُدَّكِر",
-      "cat": "quran",
-      "c1": "#8A5CDB",
-      "c2": "#F4A9C8",
-      "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=48",
-      "tagline": {
-        "en": "Memorize the Quran, revise it, and remember Allah",
-        "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
-        "ar": "احفظ القرآن وراجعه واذكر الله"
-      },
-      "desc": {
-        "en": "Track your Quran memorization with a heart that fills with light and 114 surahs to colour in. Listen and repeat after your favourite reciter with the mushaf page and tafsir, revise with a daily plan, and keep authentic adhkar with gentle reminders.",
-        "fr": "Suivez votre mémorisation du Coran avec un cœur qui se remplit de lumière et 114 sourates à colorier. Écoutez et répétez après votre récitant préféré avec la page du mushaf et le tafsir, révisez avec un plan quotidien, et gardez des adhkar authentiques avec de doux rappels.",
-        "ar": "تابع حفظك للقرآن بقلب يمتلئ نورًا و١١٤ سورة تلوّنها. استمع وردّد خلف قارئك المفضل مع صفحة المصحف والتفسير، وراجع بخطة يومية، وحافظ على الأذكار الصحيحة مع تذكيرات لطيفة."
-      },
-      "changes": {
-        "en": [
-          "New name and icon: Muddakir",
-          "Welcome screens, My hifz page with surahs and juz, notification bell",
-          "Full adhkar in Hisn al-Muslim order, tafsir and word meanings while listening"
-        ],
-        "fr": [
-          "Nouveau nom et nouvelle icône : Muddakir",
-          "Écrans d'accueil, page Mon hifz avec sourates et juz, cloche de notifications",
-          "Adhkar complets dans l'ordre de Hisn al-Muslim, tafsir et sens des mots pendant l'écoute"
-        ],
-        "ar": [
-          "اسم وأيقونة جديدان: مُدَّكِر",
-          "شاشات ترحيب، وصفحة حفظي بالسور والأجزاء، وجرس الإشعارات",
-          "الأذكار كاملة بترتيب حصن المسلم، والتفسير ومعاني الكلمات أثناء الاستماع"
-        ]
-      },
-      "version": "1.0",
-      "versionCode": 48,
-      "size": 6,
-      "updated": "2026-12-05",
-      "package": "com.hifzjourney.app",
-      "web": "https://samahfarez.github.io/Muddakir/",
-      "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Muddakir.apk"
-    },
-    {
-      "id": "my-week",
-      "name": "Sa'y",
-      "nameAr": "سعي",
-      "cat": "plan",
-      "c1": "#F3C6F0",
-      "c2": "#121A44",
-      "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Sa-y/main/athar-icon.png?v=19",
-      "tagline": {
-        "en": "Your weekly to-do notebook, sorted by priority",
-        "fr": "Ton carnet de tâches de la semaine, trié par priorité",
-        "ar": "دفتر مهامك الأسبوعي، مرتب حسب الأولوية"
-      },
-      "desc": {
-        "en": "Write down everything for the week, then place each task on a day. Sort by urgent and important, tick tasks off, and push the rest to another day. Also includes a shopping list by category and a New experiences tracker with XP and levels.",
-        "fr": "Note tout ce que tu as à faire cette semaine, puis place chaque tâche sur un jour. Trie par urgent et important, coche ce qui est fait et reporte le reste à un autre jour. Inclut aussi une liste de courses par catégorie et un suivi des nouvelles expériences avec XP et niveaux.",
-        "ar": "اكتب كل ما عليك هذا الأسبوع، ثم ضع كل مهمة في يومها. رتّب حسب العاجل والمهم، وأشّر على ما أنجزته، وأجّل الباقي ليوم آخر. يضم أيضًا قائمة مشتريات حسب الفئة ومتابعة للتجارب الجديدة بنقاط الخبرة والمستويات."
-      },
-      "changes": {
-        "en": [
-          "New Habits tracker with streaks, weekly goals and a 5-week view",
-          "Compact top bar with a clear Settings button",
-          "Settings grouped into simple sections"
-        ],
-        "fr": [
-          "Nouveau suivi d'habitudes avec séries, objectifs par semaine et vue sur 5 semaines",
-          "Barre du haut compacte avec un bouton Réglages bien visible",
-          "Réglages rangés en sections simples"
-        ],
-        "ar": [
-          "متتبّع عادات جديد مع السلاسل والأهداف الأسبوعية وعرض لخمسة أسابيع",
-          "شريط علوي أصغر مع زر إعدادات واضح",
-          "الإعدادات مرتبة في أقسام بسيطة"
-        ]
-      },
-      "version": "1.2",
-      "versionCode": 19,
-      "size": 4,
-      "updated": "2026-12-05",
-      "package": "com.myweek.notebook",
-      "web": "",
-      "apk": "https://github.com/SamahFarez/Sa-y/releases/latest/download/Sa-y.apk"
     },
     {
       "id": "glowly",
@@ -179,7 +185,7 @@
       },
       "version": "1.1",
       "versionCode": 5,
-      "size": 4,
+      "size": 3.9,
       "updated": "2026-12-04",
       "package": "com.samahfarez.glowly",
       "web": "",
@@ -223,7 +229,7 @@
       },
       "version": "1.28",
       "versionCode": 21,
-      "size": 5,
+      "size": 5.3,
       "updated": "2026-12-03",
       "package": "com.moneydiary.app",
       "web": "",
@@ -267,7 +273,7 @@
       },
       "version": "3.3",
       "versionCode": 9,
-      "size": 55,
+      "size": 54.6,
       "updated": "2026-12-03",
       "package": "com.swipesort.app",
       "web": "",
@@ -314,7 +320,7 @@
       },
       "version": "1.2.1",
       "versionCode": 7,
-      "size": 5,
+      "size": 4.7,
       "updated": "2026-12-02",
       "package": "com.wirddaily.app",
       "web": "",
