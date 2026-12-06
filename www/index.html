@@ -79,6 +79,7 @@ main{padding:4px 16px 8px;max-width:720px;margin:0 auto}
 .search input{border:0;background:transparent;font-size:16px;flex:1;height:100%;outline:none;unicode-bidi:plaintext}
 .search input::placeholder{color:var(--mut)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.l-ar .chips,.l-ar .seg{direction:rtl}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;height:38px;padding:0 16px;border-radius:19px;border:1px solid var(--skyLine);background:var(--chip);font-size:15px;color:var(--skyInk)}
 .chip.on{background:var(--chipOn);border-color:var(--chipOn);color:var(--chipOnInk);font-weight:600}
@@ -691,7 +692,7 @@ async function liveTags(){
   if(!list.length) return;
   try{
     const r = await n.latestTags({repos:list}); const tg = (r && r.tags) || {};
-    for(const a of apps()){ const v = +tg[repoOf(a.apk)] || 0; if(v > (+a.versionCode || 0)) a.versionCode = v; }
+    for(const a of apps()){ const v = +tg[repoOf(a.apk)] || 0; if(v > (+a.versionCode || 0)){ a.versionCode = v; a.live = true; } }
     if(sr && (+tg[sr] || 0) > (+cat.store.versionCode || 0)) cat.store.versionCode = +tg[sr];
     ls.set('at-cat', cat);
   }catch(e){}
@@ -761,6 +762,28 @@ async function discover(){
   }catch(e){ applyDisc(last); }
 }
 
+/* Size of each app = the real APK on GitHub. Read again only when a new version is out (cached per version). */
+async function freshSizes(){
+  const cache = ls.get('at-sizes', {}) || {}; let ch = false;
+  for(const a of apps()){
+    const rp = repoOf(a.apk); if(!rp) continue;
+    const c = cache[rp + '#' + a.versionCode];
+    if(c){ a.size = c.s; if(c.d) a.updated = c.d; continue; }
+    if(a.size && !a.found && !a.live) continue;          // the list already has this version's size
+    try{
+      const r = await fetch('https://api.github.com/repos/' + rp + '/releases/latest', {cache:'no-store'});
+      if(!r.ok) continue;
+      const j = await r.json();
+      const m = /^v(\d+)$/.exec(j.tag_name || ''), as = (j.assets || []).find(x => /\.apk$/i.test(x.name));
+      if(!m || !as) continue;
+      const s = Math.max(0.1, Math.round(as.size / 104857.6) / 10), d = (j.published_at || '').slice(0, 10);
+      cache[rp + '#' + m[1]] = {s, d}; ch = true;
+      if(+m[1] >= (+a.versionCode || 0)){ a.versionCode = +m[1]; a.size = s; if(d) a.updated = d; }
+    }catch(e){}
+  }
+  if(ch) ls.set('at-sizes', cache);
+}
+
 let loading = false;
 async function refresh(manual){
   if(loading) return; loading = true;
@@ -779,6 +802,7 @@ async function refresh(manual){
     ls.set('at-cat', cat); ls.set('at-last', lastOk);
     await discover();
     await liveTags();
+    await freshSizes();
     await refreshInstalled();
     await mergeNative();
     checkNews();

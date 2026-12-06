@@ -80,7 +80,7 @@ for (const r of repos) {
       changes: a.changes || [],
       version: a.version || ('1.' + rel.vc),
       versionCode: rel.vc,
-      size: Math.max(1, Math.round(rel.asset.size / 1048576)),
+      size: Math.max(0.1, Math.round(rel.asset.size / 104857.6) / 10),   // MB, one decimal, from the real APK
       updated: rel.date,
       package: pkg,
       // web version: "web" in athar.json, or the repo's GitHub Pages site (published by its website.yml)
