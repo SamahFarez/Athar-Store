@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Install Athar · أثر</title>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<meta name="theme-color" content="#082B30">
+<style>
+/* VOICE: calm, reassuring, zero jargon — someone is holding your hand
+   IDEA: a printed "how to" card from the shop, each step drawn like the real phone screen
+   PICTURE: small drawn copies of Android's own pop-ups with the button to tap glowing orange
+   COLOUR and TYPE: Athar teal night header, sand page, flame orange for "tap here"; system font
+   LAYOUT: one column, big button first, then the steps, plan B at the bottom */
+:root{--teal:#0e4a50;--deep:#082b30;--sand:#f6efe3;--card:#fffaf1;--ink:#1b2a2b;--mut:#6a665c;--line:#e6d9c5;--flame:#e8772e;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--sand);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;padding-bottom:calc(24px + var(--sb))}
+.hd{background:radial-gradient(90% 70% at 20% 0%,rgba(232,119,46,.22),transparent 70%),linear-gradient(180deg,#12555c,var(--deep));color:#f3eadb;padding:calc(var(--st) + 18px) 20px 26px;text-align:center}
+.hd img{width:84px;height:84px;border-radius:22px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.hd h1{margin:12px 0 2px;font-size:28px;line-height:1.15}
+.hd p{margin:0;color:#c9ddd9;font-size:16px}
+.lang{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.lang button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#f3eadb;border-radius:16px;padding:6px 12px;font:inherit;font-size:14px;min-height:36px}
+.lang button.on{background:#f3eadb;color:var(--teal);font-weight:700}
+main{max-width:560px;margin:0 auto;padding:0 16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border-radius:32px;border:0;background:var(--flame);color:#fff;font:700 20px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(232,119,46,.35);margin-top:4px}
+.big svg{width:26px;height:26px}
+.big.teal{background:var(--teal);box-shadow:0 6px 18px rgba(14,74,80,.3)}
+.ghost{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:26px;border:1.5px solid var(--line);background:transparent;color:var(--teal);font:600 17px system-ui,sans-serif;text-decoration:none;margin-top:10px}
+.lead{margin:0 0 12px;font-size:17px}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+h2{font-size:20px;margin:22px 4px 6px}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;margin-top:16px}
+.num{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+.step b{display:block;font-size:17px;margin-top:7px}
+.step .tip{font-size:14px;color:var(--mut);margin-top:2px}
+/* drawn copies of the phone's pop-ups */
+.mock{margin-top:10px;background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:14px 16px;font-size:14px;color:#222;border:1px solid #eee}
+.mock .t{font-weight:700;font-size:15px;margin-bottom:4px}
+.mock .m{color:#555}
+.mock .bs{display:flex;justify-content:flex-end;gap:18px;margin-top:12px;font-weight:700;color:#1a73e8}
+.mock .bs span{padding:6px 10px;border-radius:10px}
+.hl{position:relative;outline:3px solid var(--flame);outline-offset:2px;border-radius:10px;animation:pl 1.4s ease-in-out infinite}
+.hl::after{content:attr(data-tap);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--flame);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:10px;white-space:nowrap}
+.mock .bs{padding-bottom:22px}
+@keyframes pl{50%{outline-color:rgba(232,119,46,.25)}}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0 22px}
+.sw i{width:46px;height:26px;border-radius:13px;background:#1a73e8;position:relative;flex:none}
+.sw i::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+[dir=rtl] .sw i::after{right:auto;left:3px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#303134;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px}
+.bar .bs{margin:0;padding:0;color:#8ab4f8}
+.bar .hl::after{top:auto;bottom:calc(100% + 8px)}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:40px;display:flex;align-items:center}
+details p{margin:6px 0 10px;font-size:15px}
+.ok{display:flex;gap:10px;align-items:center;background:#e6f3ee;color:#145a48;border-radius:14px;padding:12px 14px;margin-top:16px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--sb));transform:translateX(-50%);background:var(--teal);color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:opacity .2s;max-width:90vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.hl{animation:none}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <img src="../apple-touch-icon.png" alt="">
+  <h1 data-i="title"></h1>
+  <p data-i="sub"></p>
+  <div class="lang"><button data-l="ar">العربية</button><button data-l="fr">Français</button><button data-l="en">English</button></div>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const T = {
+  en:{title:'Install Athar', sub:'Useful apps for every day, in one place.',
+    aLead:'Tap the orange button. Then follow the pictures: tap the button that glows orange on each screen.',
+    dl:'Download Athar', s1:'Tap “Download”', s1t:'If your phone warns about the file, tap “Download anyway”. Athar is safe.',
+    m1t:'Download file?', m1m:'athar.apk · 5 MB', cancel:'Cancel', download:'Download',
+    s2:'When it’s finished, tap “Open”', s2t:'Or open your notifications and tap “athar.apk”.', m2:'athar.apk downloaded', open:'Open',
+    s3:'Allow it, only this one time', s3t:'Tap “Settings”, turn on the switch, then go back with the ← arrow.',
+    m3t:'For your security, your phone is not allowed to install unknown apps from this source.', settings:'Settings', allowSrc:'Allow from this source',
+    s4:'Tap “Install”', m4t:'Athar', m4m:'Do you want to install this app?', install:'Install',
+    s5:'If a security message appears', s5t:'Play Protect: tap “More details”, then “Install anyway”. On Xiaomi / Poco / Redmi: tap “Continue” or “Install anyway”.',
+    m5t:'Unsafe app blocked', m5m:'Play Protect doesn’t know this app’s developer.', anyway:'Install anyway',
+    s6:'Done! Open Athar', s6t:'Athar is now on your phone with its icon. All the apps are inside.', tap:'Tap here',
+    trouble:'It doesn’t work?',
+    q1:'“App not installed”', a1:'You probably have an older copy of Athar. Uninstall it (press and hold its icon → Uninstall), then tap the orange button again.',
+    q2:'Nothing happens when I tap Download', a2:'You may be inside WhatsApp, Instagram or Facebook. Tap “Open in Chrome” below, or copy the link and paste it in Chrome.',
+    q3:'Still stuck?', a3:'No problem: use Athar without installing anything, right in your browser.',
+    planB:'Use it without installing', chrome:'Open in Chrome', copy:'Copy the link', copied:'Link copied. Open Chrome and paste it.',
+    inLead:'This page is open inside another app, where downloads often don’t work. Open it in Chrome first:',
+    iLead:'On iPhone, Athar works as a website: no installing, nothing to download. Tap the button, then follow the arrow to add it to your home screen.',
+    iOpen:'Open Athar', iInLead:'This page is open inside another app. Open it in Safari first:', safari:'Open in Safari',
+    pcLead:'Open this page on your phone to install Athar. You can also use it right here, in this browser.', pcUse:'Use Athar here'},
+  fr:{title:'Installer Athar', sub:'Des applis utiles pour chaque jour, au même endroit.',
+    aLead:'Touchez le bouton orange. Ensuite, suivez les images : touchez le bouton qui brille en orange sur chaque écran.',
+    dl:'Télécharger Athar', s1:'Touchez « Télécharger »', s1t:'Si le téléphone vous avertit, touchez « Télécharger quand même ». Athar est sûr.',
+    m1t:'Télécharger le fichier ?', m1m:'athar.apk · 5 Mo', cancel:'Annuler', download:'Télécharger',
+    s2:'Quand c’est fini, touchez « Ouvrir »', s2t:'Ou ouvrez vos notifications et touchez « athar.apk ».', m2:'athar.apk téléchargé', open:'Ouvrir',
+    s3:'Autorisez, une seule fois', s3t:'Touchez « Paramètres », activez l’interrupteur, puis revenez avec la flèche ←.',
+    m3t:'Pour votre sécurité, votre téléphone n’est pas autorisé à installer des applis inconnues de cette source.', settings:'Paramètres', allowSrc:'Autoriser cette source',
+    s4:'Touchez « Installer »', m4t:'Athar', m4m:'Voulez-vous installer cette appli ?', install:'Installer',
+    s5:'Si un message de sécurité apparaît', s5t:'Play Protect : touchez « Plus de détails », puis « Installer quand même ». Sur Xiaomi / Poco / Redmi : touchez « Continuer » ou « Installer quand même ».',
+    m5t:'Appli dangereuse bloquée', m5m:'Play Protect ne connaît pas le développeur de cette appli.', anyway:'Installer quand même',
+    s6:'C’est fait ! Ouvrez Athar', s6t:'Athar est sur votre téléphone avec son icône. Toutes les applis sont dedans.', tap:'Touchez ici',
+    trouble:'Ça ne marche pas ?',
+    q1:'« Application non installée »', a1:'Vous avez sûrement une ancienne copie d’Athar. Désinstallez-la (appui long sur l’icône → Désinstaller), puis touchez à nouveau le bouton orange.',
+    q2:'Rien ne se passe quand je touche Télécharger', a2:'Vous êtes peut-être dans WhatsApp, Instagram ou Facebook. Touchez « Ouvrir dans Chrome » plus bas, ou copiez le lien et collez-le dans Chrome.',
+    q3:'Toujours bloqué ?', a3:'Pas de souci : utilisez Athar sans rien installer, directement dans votre navigateur.',
+    planB:'L’utiliser sans installer', chrome:'Ouvrir dans Chrome', copy:'Copier le lien', copied:'Lien copié. Ouvrez Chrome et collez-le.',
+    inLead:'Cette page est ouverte dans une autre appli, où les téléchargements marchent mal. Ouvrez-la d’abord dans Chrome :',
+    iLead:'Sur iPhone, Athar fonctionne comme un site : rien à installer, rien à télécharger. Touchez le bouton, puis suivez la flèche pour l’ajouter à l’écran d’accueil.',
+    iOpen:'Ouvrir Athar', iInLead:'Cette page est ouverte dans une autre appli. Ouvrez-la d’abord dans Safari :', safari:'Ouvrir dans Safari',
+    pcLead:'Ouvrez cette page sur votre téléphone pour installer Athar. Vous pouvez aussi l’utiliser ici, dans ce navigateur.', pcUse:'Utiliser Athar ici'},
+  ar:{title:'ثبّت أثر', sub:'تطبيقات نافعة لكل يوم، في مكان واحد.',
+    aLead:'اضغط الزر البرتقالي. ثم اتبع الصور: اضغط الزر الذي يلمع باللون البرتقالي في كل شاشة.',
+    dl:'تحميل أثر', s1:'اضغط «تحميل»', s1t:'إذا ظهر تحذير، اضغط «تحميل على أي حال». أثر آمن.',
+    m1t:'تحميل الملف؟', m1m:'athar.apk · 5 ميغا', cancel:'إلغاء', download:'تحميل',
+    s2:'عند انتهاء التحميل، اضغط «فتح»', s2t:'أو افتح الإشعارات واضغط «athar.apk».', m2:'تم تحميل athar.apk', open:'فتح',
+    s3:'اسمح مرة واحدة فقط', s3t:'اضغط «الإعدادات»، فعّل الزر، ثم ارجع بسهم الرجوع.',
+    m3t:'لحمايتك، هاتفك لا يسمح بتثبيت تطبيقات غير معروفة من هذا المصدر.', settings:'الإعدادات', allowSrc:'السماح من هذا المصدر',
+    s4:'اضغط «تثبيت»', m4t:'أثر', m4m:'هل تريد تثبيت هذا التطبيق؟', install:'تثبيت',
+    s5:'إذا ظهرت رسالة أمان', s5t:'Play Protect: اضغط «مزيد من التفاصيل» ثم «التثبيت على أي حال». في Xiaomi / Poco / Redmi: اضغط «متابعة» أو «التثبيت على أي حال».',
+    m5t:'تم حظر تطبيق غير آمن', m5m:'لا يعرف Play Protect مطوّر هذا التطبيق.', anyway:'التثبيت على أي حال',
+    s6:'تمّ! افتح أثر', s6t:'أثر الآن على هاتفك بأيقونته، وكل التطبيقات بداخله.', tap:'اضغط هنا',
+    trouble:'لم ينجح الأمر؟',
+    q1:'«لم يتم تثبيت التطبيق»', a1:'غالبًا لديك نسخة قديمة من أثر. احذفها (اضغط مطوّلًا على الأيقونة ← إلغاء التثبيت)، ثم اضغط الزر البرتقالي من جديد.',
+    q2:'لا يحدث شيء عند الضغط على «تحميل»', a2:'قد تكون داخل واتساب أو إنستغرام أو فيسبوك. اضغط «فتح في Chrome» بالأسفل، أو انسخ الرابط والصقه في Chrome.',
+    q3:'ما زلت عالقًا؟', a3:'لا بأس: استعمل أثر دون تثبيت أي شيء، مباشرة في المتصفح.',
+    planB:'استعمله دون تثبيت', chrome:'فتح في Chrome', copy:'نسخ الرابط', copied:'تم نسخ الرابط. افتح Chrome والصقه.',
+    inLead:'هذه الصفحة مفتوحة داخل تطبيق آخر، والتحميل فيه لا يعمل غالبًا. افتحها أولًا في Chrome:',
+    iLead:'على الآيفون، أثر يعمل كموقع: لا تثبيت ولا تحميل. اضغط الزر، ثم اتبع السهم لإضافته إلى الشاشة الرئيسية.',
+    iOpen:'فتح أثر', iInLead:'هذه الصفحة مفتوحة داخل تطبيق آخر. افتحها أولًا في Safari:', safari:'فتح في Safari',
+    pcLead:'افتح هذه الصفحة على هاتفك لتثبيت أثر. ويمكنك أيضًا استعماله هنا في هذا المتصفح.', pcUse:'استعمل أثر هنا'}
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const UA = navigator.userAgent || '';
+const IOS = /iphone|ipad|ipod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const ANDROID = /android/i.test(UA);
+const INAPP = /FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|TikTok|musical_ly|Twitter|LinkedInApp|GSA\/|; wv\)/i.test(UA);
+/* Addresses: on <owner>.github.io/<repo>/install/ */
+const host = location.hostname, parts = location.pathname.split('/').filter(Boolean);
+const OWNER = /\.github\.io$/i.test(host) ? host.split('.')[0] : 'samahfarez';
+const REPO = /\.github\.io$/i.test(host) && parts[0] ? parts[0] : 'Athar-Store';
+const SITE = 'https://' + OWNER + '.github.io/' + REPO + '/';
+const APK = 'https://github.com/' + OWNER + '/' + REPO + '/releases/latest/download/athar.apk';
+const HERE = SITE + 'install/';
+let lang = (() => { let l = (navigator.language || 'en').slice(0, 2).toLowerCase(); try{ const s = localStorage.getItem('at-lang'); if(s) l = JSON.parse(s); }catch(e){} return T[l] ? l : 'en'; })();
+const DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+
+function toast(s){ const e = $('toast'); e.textContent = s; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 3200); }
+const step = (n, title, tip, mock) => '<div class="step"><div class="num">' + n + '</div><div><b>' + esc(title) + '</b>' + (tip ? '<div class="tip">' + esc(tip) + '</div>' : '') + (mock || '') + '</div></div>';
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.title + ' · أثر';
+  for(const e of document.querySelectorAll('[data-i]')) e.textContent = t[e.dataset.i];
+  for(const b of document.querySelectorAll('[data-l]')) b.classList.toggle('on', b.dataset.l === lang);
+  const tap = esc(t.tap);
+  let h = '';
+  if(ANDROID && INAPP){
+    const intent = 'intent://' + HERE.replace(/^https:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(HERE) + ';end';
+    h += '<div class="box"><p class="lead">' + esc(t.inLead) + '</p><a class="big teal" href="' + esc(intent) + '">' + esc(t.chrome) + '</a><button class="ghost" data-copy="1">' + esc(t.copy) + '</button></div>';
+  }
+  if(ANDROID){
+    h += '<div class="box"><p class="lead">' + esc(t.aLead) + '</p><a class="big" href="' + esc(APK) + '" data-dl="1">' + DL + esc(t.dl) + '</a></div>';
+    h += '<div class="box">' +
+      step(1, t.s1, t.s1t, '<div class="mock"><div class="t">' + esc(t.m1t) + '</div><div class="m">' + esc(t.m1m) + '</div><div class="bs"><span>' + esc(t.cancel) + '</span><span class="hl" data-tap="' + tap + '">' + esc(t.download) + '</span></div></div>') +
+      step(2, t.s2, t.s2t, '<div class="mock" style="padding:10px;background:#202124;border:0"><div class="bar"><span>' + esc(t.m2) + '</span><span class="bs"><span class="hl" data-tap="' + tap + '">' + esc(t.open) + '</span></span></div></div>') +
+      step(3, t.s3, t.s3t, '<div class="mock"><div class="m">' + esc(t.m3t) + '</div><div class="bs"><span>' + esc(t.cancel) + '</span><span class="hl" data-tap="' + tap + '">' + esc(t.settings) + '</span></div></div>' +
+        '<div class="mock"><div class="sw hl" data-tap="' + tap + '"><span>' + esc(t.allowSrc) + '</span><i></i></div></div>') +
+      step(4, t.s4, '', '<div class="mock"><div class="t">' + esc(t.m4t) + '</div><div class="m">' + esc(t.m4m) + '</div><div class="bs"><span>' + esc(t.cancel) + '</span><span class="hl" data-tap="' + tap + '">' + esc(t.install) + '</span></div></div>') +
+      step(5, t.s5, t.s5t, '<div class="mock"><div class="t">' + esc(t.m5t) + '</div><div class="m">' + esc(t.m5m) + '</div><div class="bs"><span class="hl" data-tap="' + tap + '">' + esc(t.anyway) + '</span></div></div>') +
+      step(6, t.s6, t.s6t, '') +
+      '</div>';
+    h += '<div class="box"><h2 style="margin-top:0">' + esc(t.trouble) + '</h2>' +
+      '<details><summary>' + esc(t.q1) + '</summary><p>' + esc(t.a1) + '</p></details>' +
+      '<details><summary>' + esc(t.q2) + '</summary><p>' + esc(t.a2) + '</p>' +
+        '<a class="ghost" href="intent://' + esc(HERE.replace(/^https:\/\//, '')) + '#Intent;scheme=https;package=com.android.chrome;end">' + esc(t.chrome) + '</a><button class="ghost" data-copy="1">' + esc(t.copy) + '</button></details>' +
+      '<details><summary>' + esc(t.q3) + '</summary><p>' + esc(t.a3) + '</p></details>' +
+      '<a class="ghost" href="' + esc(SITE) + '">' + esc(t.planB) + '</a></div>';
+  }else if(IOS){
+    if(INAPP) h += '<div class="box"><p class="lead">' + esc(t.iInLead) + '</p><a class="big teal" href="x-safari-' + esc(HERE) + '">' + esc(t.safari) + '</a><button class="ghost" data-copy="1">' + esc(t.copy) + '</button></div>';
+    h += '<div class="box"><p class="lead">' + esc(t.iLead) + '</p><a class="big" href="' + esc(SITE + '?a2hs=1') + '">' + esc(t.iOpen) + '</a></div>';
+  }else{
+    h += '<div class="box"><p class="lead">' + esc(t.pcLead) + '</p><div class="note" style="font-size:17px;color:var(--teal);font-weight:700;word-break:break-all">' + esc(HERE) + '</div>' +
+      '<button class="ghost" data-copy="1">' + esc(t.copy) + '</button><a class="big teal" style="margin-top:12px" href="' + esc(SITE) + '">' + esc(t.pcUse) + '</a></div>';
+  }
+  $('main').innerHTML = h;
+}
+document.addEventListener('click', async e => {
+  const l = e.target.closest('[data-l]');
+  if(l){ lang = l.dataset.l; try{ localStorage.setItem('at-lang', JSON.stringify(lang)); }catch(er){} render(); return; }
+  if(e.target.closest('[data-copy]')){
+    try{ await navigator.clipboard.writeText(HERE); toast(T[lang].copied); }
+    catch(er){ toast(HERE); }
+  }
+});
+render();
+}
+</script>
+</body>
+</html>
