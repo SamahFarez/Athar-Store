@@ -137,8 +137,8 @@ public class AtharWorker extends Worker {
             c = (HttpURLConnection) new URL("https://github.com/" + repo + "/releases/latest").openConnection();
             c.setInstanceFollowRedirects(false);
             c.setRequestMethod("HEAD");
-            c.setConnectTimeout(15000);
-            c.setReadTimeout(15000);
+            c.setConnectTimeout(8000);
+            c.setReadTimeout(8000);
             c.setRequestProperty("User-Agent", "Athar");
             c.getResponseCode();
             String loc = c.getHeaderField("Location");

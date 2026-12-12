@@ -192,14 +192,27 @@ public class AtharPlugin extends Plugin {
     public void latestTags(final PluginCall call) {
         final JSArray repos = call.getArray("repos");
         new Thread(() -> {
-            JSObject tags = new JSObject();
+            // all apps at the same time (up to 8 together) instead of one after the other
+            java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(8);
+            java.util.List<String> names = new java.util.ArrayList<>();
+            java.util.List<java.util.concurrent.Future<Long>> jobs = new java.util.ArrayList<>();
             if (repos != null) {
                 for (int i = 0; i < repos.length(); i++) {
-                    String r = repos.optString(i, "");
-                    long v = AtharWorker.latestTag(r);
-                    if (v > 0) tags.put(r, v);
+                    final String r = repos.optString(i, "");
+                    if (r.isEmpty()) continue;
+                    names.add(r);
+                    jobs.add(pool.submit(() -> AtharWorker.latestTag(r)));
                 }
             }
+            JSObject tags = new JSObject();
+            for (int i = 0; i < jobs.size(); i++) {
+                try {
+                    long v = jobs.get(i).get(12, java.util.concurrent.TimeUnit.SECONDS);
+                    if (v > 0) tags.put(names.get(i), v);
+                } catch (Exception ignored) {
+                }
+            }
+            pool.shutdownNow();
             JSObject out = new JSObject();
             out.put("tags", tags);
             call.resolve(out);

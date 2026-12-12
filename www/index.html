@@ -403,6 +403,7 @@ let icons = ls.get('at-icons', {});
 /* Native side (only inside the installed Android app) */
 const NAT = () => { try{ return window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? Capacitor.Plugins.Athar : null; }catch(e){ return null; } };
 let real = null;            // package -> installed versionCode (from the phone)
+let liveVC = {};            // 'owner/repo' -> newest build seen on GitHub (remembered between launches)
 let canInst = !!ls.get('at-perm', 0);
 let busy = null;            // id being downloaded
 let notifOn = ls.get('at-notif', 1);
@@ -441,7 +442,7 @@ async function refreshInstalled(){
   try{
     const pk = apps().map(a => a.package).filter(Boolean);
     const r = await n.getInstalled({packages:pk});
-    real = r.apps || {};
+    real = r.apps || {}; ls.set('at-real', real);
     const c = await n.canInstall(); canInst = !!c.granted;
     render();
   }catch(e){}
@@ -688,6 +689,12 @@ function checkNews(){
 /* Newest build of each app, read directly on GitHub by the phone
    (so updates show even if the online list hasn't been refreshed yet) */
 const repoOf = u => { const m = /^https:\/\/github\.com\/([A-Za-z0-9._-]+\/[A-Za-z0-9._-]+)\/releases\//.exec(String(u || '')); return m ? m[1] : null; };
+/* Puts the newest build numbers we know into the list (works on whatever list is current) */
+function applyLive(){
+  for(const a of apps()){ const v = +liveVC[repoOf(a.apk)] || 0; if(v > (+a.versionCode || 0)){ a.versionCode = v; a.live = true; } }
+  const sr = cat.store && repoOf(cat.store.apk);
+  if(sr && (+liveVC[sr] || 0) > (+cat.store.versionCode || 0)) cat.store.versionCode = +liveVC[sr];
+}
 async function liveTags(){
   const n = NAT(); if(!n || !n.latestTags) return;
   const list = apps().map(a => repoOf(a.apk)).filter(Boolean);
@@ -695,9 +702,9 @@ async function liveTags(){
   if(!list.length) return;
   try{
     const r = await n.latestTags({repos:list}); const tg = (r && r.tags) || {};
-    for(const a of apps()){ const v = +tg[repoOf(a.apk)] || 0; if(v > (+a.versionCode || 0)){ a.versionCode = v; a.live = true; } }
-    if(sr && (+tg[sr] || 0) > (+cat.store.versionCode || 0)) cat.store.versionCode = +tg[sr];
-    ls.set('at-cat', cat);
+    for(const k in tg) liveVC[k] = Math.max(+liveVC[k] || 0, +tg[k] || 0);
+    ls.set('at-live', liveVC);
+    applyLive();
   }catch(e){}
 }
 
@@ -797,21 +804,30 @@ async function refresh(manual){
       try{ const r = await fetch(u, Object.assign({cache:'no-store', signal:ctl.signal}, opt)); if(!r.ok) throw new Error('http ' + r.status); return await r.json(); }
       finally{ clearTimeout(tm); }
     };
+    /* Start the fast checks right away, at the same time as the list download */
+    const tagsP = liveTags(), instP = refreshInstalled(), mergeP = mergeNative();
     let j;
     try{ j = await get(CATALOG_API, {headers:{Accept:'application/vnd.github.raw+json'}}); }
     catch(e){ j = await get(CATALOG_URL + '?t=' + Date.now()); }
     if(!j || !Array.isArray(j.apps)) throw new Error('bad');
     cat = j; src = 'online'; lastOk = Date.now();
+    applyDisc(ls.get('at-disc', null)); applyLive();
     ls.set('at-cat', cat); ls.set('at-last', lastOk);
-    await discover();
-    await liveTags();
-    await freshSizes();
-    await refreshInstalled();
-    await mergeNative();
+    render();                                           // the new list, straight away
+    await Promise.all([tagsP, instP, mergeP]);
+    applyLive(); render();                              // Update buttons now
     checkNews();
     flushFb();
     if(manual) toast(ups().length ? (ups().length > 1 ? t('upN', {n:ups().length}) : t('up1')) : t('allGood'));
-    cacheIcons();
+    /* Slower extras afterwards, without making anyone wait */
+    (async () => {
+      await discover();
+      const before = apps().length;
+      if(apps().some(a => a.found)) await liveTags();
+      await freshSizes();
+      if(apps().length !== before || apps().some(a => a.found)) checkNews();
+      ls.set('at-cat', cat); render(); cacheIcons();
+    })();
   }catch(e){
     src = ls.get('at-cat', null) ? 'saved' : 'sample';
     applyDisc(ls.get('at-disc', null));
@@ -1084,6 +1100,9 @@ else{
   ensureNotifPermission();
   refreshBg().then(() => { if(NAT() && notifOn && !ls.get('at-bgasked', 0) && (!bgOk || needAuto())){ ls.set('at-bgasked', 1); bgSheet(); } });
 }
+liveVC = ls.get('at-live', {}) || {};
+if(NAT()) real = ls.get('at-real', null);
+applyDisc(ls.get('at-disc', null)); applyLive(); render();   // last known state, instantly
 refreshInstalled();
 syncNative();
 refresh(false);
