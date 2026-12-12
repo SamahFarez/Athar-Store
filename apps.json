@@ -14,7 +14,7 @@
       "c1": "#8A5CDB",
       "c2": "#F4A9C8",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=90",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=91",
       "tagline": {
         "en": "Memorize the Quran, revise it, and remember Allah",
         "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
@@ -66,7 +66,8 @@
           "Ayah window: Listen, Memorize, Notes, Similar ayahs (mutashabihat, with the different words highlighted), Copy, Share; new Word by word tab (meanings of rare words in Arabic); My place removed",
           "Adhkar: new Rain, wind & sky section that works like the others (tap to count): rain, after rain, heavy rain, asking for rain, thunder, wind, new crescent, the moon, eclipse; no more counters in the list of sections",
           "Similar ayahs are grouped by surah, and a new list shows every ayah of the surah that has similar ayahs, with its similar ayahs one tap away",
-          "Pencil: new Word tool (light highlight and underline), the X sits in the middle of the space, and a mark can't be added twice at the same place; words you often miss when reciting from memory are underlined in scroll view and listed on the mushaf page"
+          "Pencil: new Word tool (light highlight and underline), the X sits in the middle of the space, and a mark can't be added twice at the same place; words you often miss when reciting from memory are underlined in scroll view and listed on the mushaf page",
+          "While your marks are shown: tap to add a mark, double tap for full screen, hold for the ayah window, swipe to turn the page; no dotted border; marks no longer jump when you turn the page"
         ],
         "fr": [
           "Page des prières : compte à rebours, notifications d'adhan, boussole de la qibla, mosquée la plus proche et horaires de la semaine",
@@ -108,7 +109,8 @@
           "Fenêtre du verset : Écouter, Mémoriser, Notes, Versets semblables (mutashabihat, avec les mots différents surlignés), Copier, Partager ; nouvel onglet Mot à mot ; « Mon endroit » retiré",
           "Adhkar : nouvelle section Pluie, vent et ciel qui marche comme les autres (touchez pour compter) : pluie, après la pluie, forte pluie, demande de pluie, tonnerre, vent, nouveau croissant, la lune, éclipse ; plus de compteurs dans la liste des sections",
           "Les versets semblables sont groupés par sourate, et une nouvelle liste montre tous les versets de la sourate qui ont des semblables, à un toucher",
-          "Crayon : nouvel outil Mot (surlignage léger et soulignement), le X se place au milieu de l'espace, et une marque ne peut pas être ajoutée deux fois au même endroit ; les mots où vous vous trompez en récitant de mémoire sont soulignés en vue défilante et listés sur la page du mushaf"
+          "Crayon : nouvel outil Mot (surlignage léger et soulignement), le X se place au milieu de l'espace, et une marque ne peut pas être ajoutée deux fois au même endroit ; les mots où vous vous trompez en récitant de mémoire sont soulignés en vue défilante et listés sur la page du mushaf",
+          "Quand vos marques sont affichées : touchez pour ajouter une marque, double-touchez pour le plein écran, maintenez pour la fenêtre du verset, glissez pour tourner la page ; plus de bordure pointillée ; les marques ne bougent plus en tournant la page"
         ],
         "ar": [
           "صفحة الصلاة: العد التنازلي للصلاة القادمة، وتنبيهات الأذان، وبوصلة القبلة، وأقرب مسجد، ومواقيت الأسبوع",
@@ -150,11 +152,12 @@
           "نافذة الآية: استماع، حفظ، ملاحظات، المتشابهات (مع تلوين الكلمات المختلفة)، نسخ، مشاركة؛ وتبويب جديد لمعاني الكلمات الغريبة؛ وحُذف «موضعي»",
           "الأذكار: قسم جديد «المطر والرعد والريح والقمر» يعمل مثل غيره (اضغط للعدّ): المطر، بعده، اشتداده، الاستسقاء، الرعد، الريح، رؤية الهلال، القمر، الكسوف؛ ولا عدّادات في قائمة الأقسام",
           "المتشابهات مرتّبة حسب السورة، وقائمة جديدة تعرض كل آيات السورة التي لها متشابهات، ونظائرها بلمسة",
-          "القلم: أداة «كلمة» جديدة (تظليل خفيف وخط تحتها)، وعلامة × توضع في وسط الفراغ، ولا تُضاف العلامة مرتين في المكان نفسه؛ والكلمات التي تخطئ فيها عند التسميع تُسطَّر في وضع التمرير وتُعرض في قائمة على صفحة المصحف"
+          "القلم: أداة «كلمة» جديدة (تظليل خفيف وخط تحتها)، وعلامة × توضع في وسط الفراغ، ولا تُضاف العلامة مرتين في المكان نفسه؛ والكلمات التي تخطئ فيها عند التسميع تُسطَّر في وضع التمرير وتُعرض في قائمة على صفحة المصحف",
+          "عند إظهار علاماتك: اضغط لإضافة علامة، واضغط مرتين لملء الشاشة، واضغط مطولًا لنافذة الآية، واسحب لتقليب الصفحة؛ بلا إطار منقّط؛ ولم تعد العلامات تتحرك عند تقليب الصفحة"
         ]
       },
       "version": "2.0",
-      "versionCode": 90,
+      "versionCode": 91,
       "size": 5.9,
       "updated": "2026-12-12",
       "package": "com.hifzjourney.app",
