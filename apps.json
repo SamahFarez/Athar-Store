@@ -1,6 +1,6 @@
 {
   "store": {
-    "versionCode": 20,
+    "versionCode": 21,
     "package": "com.athar.app",
     "apk": "https://github.com/SamahFarez/Athar-Store/releases/latest/download/athar.apk",
     "page": "https://samahfarez.github.io/Athar-Store/"
