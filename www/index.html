@@ -773,6 +773,27 @@ async function discover(){
 }
 
 /* Size of each app = the real APK on GitHub. Read again only when a new version is out (cached per version). */
+/* Version, "What's new" and texts straight from each app's athar.json (no waiting for "Update app list") */
+let info = {};
+function applyInfo(){
+  for(const a of apps()){
+    const x = info[repoOf(a.apk)]; if(!x) continue;
+    for(const k of ['version','changes','tagline','desc','name','nameAr']) if(x[k]) a[k] = x[k];
+  }
+}
+async function freshInfo(){
+  await Promise.all(apps().map(async a => {
+    const rp = repoOf(a.apk); if(!rp) return;
+    try{
+      let r = await fetch('https://raw.githubusercontent.com/' + rp + '/main/athar.json?t=' + Date.now(), {cache:'no-store'});
+      if(r.status === 404) r = await fetch('https://raw.githubusercontent.com/' + rp + '/master/athar.json?t=' + Date.now(), {cache:'no-store'});
+      if(!r.ok) return;
+      const j = JSON.parse((await r.text()).replace(/^\uFEFF/, ''));
+      if(j && typeof j === 'object') info[rp] = {version:j.version, changes:j.changes, tagline:j.tagline, desc:j.desc, name:j.name, nameAr:j.nameAr};
+    }catch(e){}
+  }));
+  ls.set('at-info', info); applyInfo();
+}
 async function freshSizes(){
   const cache = ls.get('at-sizes', {}) || {}; let ch = false;
   for(const a of apps()){
@@ -811,7 +832,7 @@ async function refresh(manual){
     catch(e){ j = await get(CATALOG_URL + '?t=' + Date.now()); }
     if(!j || !Array.isArray(j.apps)) throw new Error('bad');
     cat = j; src = 'online'; lastOk = Date.now();
-    applyDisc(ls.get('at-disc', null)); applyLive();
+    applyDisc(ls.get('at-disc', null)); applyLive(); applyInfo();
     ls.set('at-cat', cat); ls.set('at-last', lastOk);
     render();                                           // the new list, straight away
     await Promise.all([tagsP, instP, mergeP]);
@@ -824,13 +845,13 @@ async function refresh(manual){
       await discover();
       const before = apps().length;
       if(apps().some(a => a.found)) await liveTags();
-      await freshSizes();
+      await Promise.all([freshSizes(), freshInfo()]);
       if(apps().length !== before || apps().some(a => a.found)) checkNews();
       ls.set('at-cat', cat); render(); cacheIcons();
     })();
   }catch(e){
     src = ls.get('at-cat', null) ? 'saved' : 'sample';
-    applyDisc(ls.get('at-disc', null));
+    applyDisc(ls.get('at-disc', null)); applyLive(); applyInfo();
     if(manual) toast(src === 'sample' ? t('allGood') : t('offline'));
   }
   loading = false;
@@ -1100,9 +1121,9 @@ else{
   ensureNotifPermission();
   refreshBg().then(() => { if(NAT() && notifOn && !ls.get('at-bgasked', 0) && (!bgOk || needAuto())){ ls.set('at-bgasked', 1); bgSheet(); } });
 }
-liveVC = ls.get('at-live', {}) || {};
+liveVC = ls.get('at-live', {}) || {}; info = ls.get('at-info', {}) || {};
 if(NAT()) real = ls.get('at-real', null);
-applyDisc(ls.get('at-disc', null)); applyLive(); render();   // last known state, instantly
+applyDisc(ls.get('at-disc', null)); applyLive(); applyInfo(); render();   // last known state, instantly
 refreshInstalled();
 syncNative();
 refresh(false);
