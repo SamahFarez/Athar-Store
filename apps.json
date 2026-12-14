@@ -7,44 +7,6 @@
   },
   "apps": [
     {
-      "id": "fasbir-nafsak",
-      "name": "Fasbir Nafsak",
-      "nameAr": "فاصبر نفسك",
-      "cat": "quran",
-      "c1": "#13724f",
-      "c2": "#1fc186",
-      "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Fasbir-Nafsak/main/athar-icon.png?v=2",
-      "tagline": {
-        "en": "Online Quran halaqat with certified teachers",
-        "fr": "Des halaqat de Coran en ligne avec des enseignants certifiés",
-        "ar": "حلقات قرآنية عن بُعد مع معلّمين مُجازين"
-      },
-      "desc": {
-        "en": "Join public or private Quran halaqat with teachers who hold an ijaza, in your riwayah, language and time zone. Recite in turn, get your tasmeeʿ noted, follow your memorization, with separate spaces for brothers and sisters.",
-        "fr": "Rejoignez des halaqat de Coran publiques ou privées avec des enseignants ayant une ijaza, dans votre riwaya, votre langue et votre fuseau horaire. Récitez à votre tour, recevez les notes de tasmeeʿ et suivez votre mémorisation, avec des espaces séparés pour frères et sœurs.",
-        "ar": "انضم إلى حلقات قرآنية عامة أو خاصة مع معلّمين مُجازين، بروايتك ولغتك وتوقيتك. اقرأ في دورك، وتابع تسميعك وحفظك، مع أقسام منفصلة للإخوة والأخوات."
-      },
-      "changes": {
-        "en": [
-          "First version: halaqat, live room, calendar with moon phases, hifz map, teacher verification"
-        ],
-        "fr": [
-          "Première version : halaqat, salle en direct, calendrier avec phases de la lune, carte de mémorisation, vérification des enseignants"
-        ],
-        "ar": [
-          "الإصدار الأول: الحلقات، الغرفة المباشرة، تقويم بأطوار القمر، خريطة الحفظ، توثيق المعلّمين"
-        ]
-      },
-      "version": "1.0",
-      "versionCode": 2,
-      "size": 11.4,
-      "updated": "2026-12-14",
-      "package": "com.fasbirnafsak.app",
-      "web": "https://samahfarez.github.io/Fasbir-Nafsak/",
-      "apk": "https://github.com/SamahFarez/Fasbir-Nafsak/releases/latest/download/Fasbir-Nafsak.apk"
-    },
-    {
       "id": "muddakir",
       "name": "Muddakir",
       "nameAr": "مُدَّكِر",
@@ -105,6 +67,53 @@
       "package": "com.hifzjourney.app",
       "web": "https://samahfarez.github.io/Muddakir/",
       "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Muddakir.apk"
+    },
+    {
+      "id": "wasbir-nafsak",
+      "name": "Wasbir Nafsak",
+      "nameAr": "واصبر نفسك",
+      "cat": "quran",
+      "c1": "#13724f",
+      "c2": "#1fc186",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Wasbir-Nafsak/main/athar-icon.png?v=3",
+      "tagline": {
+        "en": "Online Quran halaqat with certified teachers",
+        "fr": "Des halaqat de Coran en ligne avec des enseignants certifiés",
+        "ar": "حلقات قرآنية عن بُعد مع معلّمين مُجازين"
+      },
+      "desc": {
+        "en": "Join public or private Quran halaqat with teachers who hold an ijaza, in your riwayah, language and time zone. Recite in turn, get your tasmeeʿ noted, follow your memorization, with separate spaces for brothers and sisters.",
+        "fr": "Rejoignez des halaqat de Coran publiques ou privées avec des enseignants ayant une ijaza, dans votre riwaya, votre langue et votre fuseau horaire. Récitez à votre tour, recevez les notes de tasmeeʿ et suivez votre mémorisation, avec des espaces séparés pour frères et sœurs.",
+        "ar": "انضم إلى حلقات قرآنية عامة أو خاصة مع معلّمين مُجازين، بروايتك ولغتك وتوقيتك. اقرأ في دورك، وتابع تسميعك وحفظك، مع أقسام منفصلة للإخوة والأخوات."
+      },
+      "changes": {
+        "en": [
+          "Real accounts with Google or e-mail, synced online",
+          "New name واصبر نفسك (Al-Kahf 18:28)",
+          "Children’s profiles, age ranges, questions and resources in each halaqa",
+          "Profile picture, level and free time when you sign up"
+        ],
+        "fr": [
+          "Vrais comptes Google ou e-mail, synchronisés en ligne",
+          "Nouveau nom واصبر نفسك (al-Kahf 18:28)",
+          "Profils enfants, tranches d’âge, questions et ressources dans chaque halaqa",
+          "Image de profil, niveau et temps libre à l’inscription"
+        ],
+        "ar": [
+          "حسابات حقيقية عبر Google أو البريد مع مزامنة عبر الإنترنت",
+          "الاسم الجديد: واصبر نفسك (الكهف ٢٨)",
+          "ملفات الأطفال، الفئات العمرية، الأسئلة والمصادر في كل حلقة",
+          "صورة الملف والمستوى وأوقات الفراغ عند التسجيل"
+        ]
+      },
+      "version": "1.1",
+      "versionCode": 3,
+      "size": 13.1,
+      "updated": "2026-12-14",
+      "package": "com.wasbirnafsak.app",
+      "web": "https://samahfarez.github.io/Wasbir-Nafsak/",
+      "apk": "https://github.com/SamahFarez/Wasbir-Nafsak/releases/latest/download/Wasbir-Nafsak.apk"
     },
     {
       "id": "fastabiqu-alkhayrat",
