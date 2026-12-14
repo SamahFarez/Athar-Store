@@ -7,6 +7,44 @@
   },
   "apps": [
     {
+      "id": "fasbir-nafsak",
+      "name": "Fasbir Nafsak",
+      "nameAr": "فاصبر نفسك",
+      "cat": "quran",
+      "c1": "#13724f",
+      "c2": "#1fc186",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Fasbir-Nafsak/main/athar-icon.png?v=2",
+      "tagline": {
+        "en": "Online Quran halaqat with certified teachers",
+        "fr": "Des halaqat de Coran en ligne avec des enseignants certifiés",
+        "ar": "حلقات قرآنية عن بُعد مع معلّمين مُجازين"
+      },
+      "desc": {
+        "en": "Join public or private Quran halaqat with teachers who hold an ijaza, in your riwayah, language and time zone. Recite in turn, get your tasmeeʿ noted, follow your memorization, with separate spaces for brothers and sisters.",
+        "fr": "Rejoignez des halaqat de Coran publiques ou privées avec des enseignants ayant une ijaza, dans votre riwaya, votre langue et votre fuseau horaire. Récitez à votre tour, recevez les notes de tasmeeʿ et suivez votre mémorisation, avec des espaces séparés pour frères et sœurs.",
+        "ar": "انضم إلى حلقات قرآنية عامة أو خاصة مع معلّمين مُجازين، بروايتك ولغتك وتوقيتك. اقرأ في دورك، وتابع تسميعك وحفظك، مع أقسام منفصلة للإخوة والأخوات."
+      },
+      "changes": {
+        "en": [
+          "First version: halaqat, live room, calendar with moon phases, hifz map, teacher verification"
+        ],
+        "fr": [
+          "Première version : halaqat, salle en direct, calendrier avec phases de la lune, carte de mémorisation, vérification des enseignants"
+        ],
+        "ar": [
+          "الإصدار الأول: الحلقات، الغرفة المباشرة، تقويم بأطوار القمر، خريطة الحفظ، توثيق المعلّمين"
+        ]
+      },
+      "version": "1.0",
+      "versionCode": 2,
+      "size": 11.4,
+      "updated": "2026-12-14",
+      "package": "com.fasbirnafsak.app",
+      "web": "https://samahfarez.github.io/Fasbir-Nafsak/",
+      "apk": "https://github.com/SamahFarez/Fasbir-Nafsak/releases/latest/download/Fasbir-Nafsak.apk"
+    },
+    {
       "id": "muddakir",
       "name": "Muddakir",
       "nameAr": "مُدَّكِر",
@@ -14,7 +52,7 @@
       "c1": "#8A5CDB",
       "c2": "#F4A9C8",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=116",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=123",
       "tagline": {
         "en": "Memorize the Quran, revise it, and remember Allah",
         "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
@@ -27,49 +65,43 @@
       },
       "changes": {
         "en": [
-          "AI that listens to your recitation (Hafs and Warsh): each wrong or missed word in red, with tajweed remarks, all on your phone",
-          "Guided memorizing: listen, recite while looking, then without looking, then link to the ayahs before",
-          "My mistakes log in your profile, session by session",
-          "Backup: a daily automatic copy to your Google account, and a backup file you can keep anywhere",
-          "Listen: filter reciters by qira'ah",
-          "Undo in the pencil mode",
-          "A fuller guided tour",
-          "Warsh: in Al-Fatihah, each ayah now plays its own recitation (the basmala is not counted as an ayah in Warsh)",
-          "Tajweed remarks after each recitation: madd, ghunnah, ikhfa, iqlab, idgham, qalqalah, and for Warsh naql and ibdal (a hamza Warsh drops)",
-          "Guided memorizing: phonetics under each ayah, and the word the reciter is reading lights up",
-          "Mushaf page colours: white, cream, old paper, black or warm night, in the Quran settings"
+          "Revise a part of a surah: a hizb, half a hizb, a rubʿ or a thumun (Warsh), and continue next time where you stopped",
+          "Your daily wird in Today's list, with the pages you read",
+          "Scroll view without Arabic: easier to read, tap an ayah, text size",
+          "Backup note: open the file in فاصبر نفسك to bring your hifz there",
+          "Start page: divide the surah and pick neighbouring hizb, half hizb, rubʿ or thumun to memorize or revise",
+          "Prayer times set automatically from the nearest mosque, with directions to it",
+          "New Recite mode: read anywhere, the app finds your place, follows you and marks mistakes",
+          "Revise: say where you stopped, +5 min, recite from memory resumes where you left",
+          "Listen: continue where you left off, cleaner player"
         ],
         "fr": [
-          "Une IA qui écoute votre récitation (Hafs et Warsh) : chaque mot faux ou oublié en rouge, avec des remarques de tajwid, tout sur votre téléphone",
-          "Mémorisation guidée : écouter, réciter en regardant, puis sans regarder, puis relier aux versets d'avant",
-          "Mon carnet d'erreurs dans le profil, séance par séance",
-          "Sauvegarde : une copie automatique chaque jour sur votre compte Google, et un fichier à garder où vous voulez",
-          "Écouter : filtrer les récitants par lecture",
-          "Annuler dans le mode crayon",
-          "Une visite guidée plus complète",
-          "Warsh : dans Al-Fatiha, chaque verset joue maintenant sa propre récitation (la basmala n'est pas comptée comme verset en Warsh)",
-          "Remarques de tajwid après chaque récitation : madd, ghunna, ikhfaʾ, iqlab, idgham, qalqala, et pour Warsh naql et ibdal (la hamza que Warsh ne prononce pas)",
-          "Mémorisation guidée : la phonétique sous chaque verset, et le mot lu par le récitant s'illumine",
-          "Couleurs de la page du mushaf : blanc, crème, papier ancien, noir ou nuit chaude, dans les réglages du Coran"
+          "Réviser une partie d'une sourate : un hizb, un demi-hizb, un rubʿ ou un thumun (Warsh), et reprendre la prochaine fois là où vous vous êtes arrêté",
+          "Votre wird du jour dans la liste d'aujourd'hui, avec les pages lues",
+          "Vue défilante sans arabe : plus lisible, toucher un verset, taille du texte",
+          "Sauvegarde : ouvrez le fichier dans فاصبر نفسك pour y importer votre hifz",
+          "Page Démarrer : divisez la sourate et choisissez des hizb, demi-hizb, rubʿ ou thumun voisins à mémoriser ou réviser",
+          "Horaires de prière réglés automatiquement sur la mosquée la plus proche, avec l'itinéraire",
+          "Nouveau mode Réciter : lisez n'importe où, l'app trouve l'endroit, vous suit et marque les erreurs",
+          "Réviser : indiquez où vous vous êtes arrêté, +5 min, la récitation de mémoire reprend où vous étiez",
+          "Écouter : reprendre là où vous étiez, lecteur plus simple"
         ],
         "ar": [
-          "ذكاء اصطناعي يستمع إلى تلاوتك (حفص وورش): كل كلمة خاطئة أو ساقطة بالأحمر، مع ملاحظات التجويد، وكل ذلك على هاتفك",
-          "الحفظ الموجَّه: استمع، اقرأ وأنت تنظر، ثم دون نظر، ثم اربط بما قبلها",
-          "سجل الأخطاء في ملفك الشخصي، جلسةً بجلسة",
-          "النسخ الاحتياطي: نسخة تلقائية يومية إلى حساب Google، وملف تحفظه أينما شئت",
-          "الاستماع: تصفية القرّاء حسب القراءة",
-          "التراجع في وضع القلم",
-          "جولة تعريفية أكمل",
-          "ورش: في الفاتحة صارت كل آية تُقرأ بتلاوتها الصحيحة (البسملة ليست آية في ورش)",
-          "ملاحظات التجويد بعد كل قراءة: المدود والغنة والإخفاء والإقلاب والإدغام والقلقلة، وفي ورش النقل والإبدال (الهمزة التي يُسقطها ورش)",
-          "الحفظ الموجَّه: النطق بالحروف اللاتينية تحت كل آية، وتُضاء الكلمة التي يقرؤها القارئ",
-          "ألوان صفحة المصحف: أبيض، كريمي، ورق قديم، أسود أو ليلي دافئ، من إعدادات صفحة القرآن"
+          "مراجعة جزء من السورة: حزب أو نصف حزب أو ربع أو ثُمن (ورش)، ومتابعة المراجعة من حيث توقفت",
+          "وردك اليومي في قائمة اليوم مع عدد الصفحات التي قرأتها",
+          "تحسين عرض التمرير لغير الناطقين بالعربية",
+          "النسخة الاحتياطية: افتح الملف في «فاصبر نفسك» لنقل حفظك إليه",
+          "صفحة البدء: قسّم السورة واختر أحزابًا أو أنصافًا أو أرباعًا أو أثمانًا متجاورة للحفظ أو المراجعة",
+          "مواقيت الصلاة تُضبط تلقائيًا على أقرب مسجد، مع الطريق إليه",
+          "وضع التلاوة الجديد: اقرأ من أي موضع، يجد التطبيق مكانك ويتابعك ويلوّن الأخطاء",
+          "المراجعة: حدّد أين توقفت، +٥ دقائق، والتسميع يكمل من حيث توقفت",
+          "الاستماع: تابع من حيث توقفت، ومشغّل أبسط"
         ]
       },
-      "version": "5.2",
-      "versionCode": 116,
+      "version": "5.4",
+      "versionCode": 123,
       "size": 23.7,
-      "updated": "2026-12-13",
+      "updated": "2026-12-14",
       "package": "com.hifzjourney.app",
       "web": "https://samahfarez.github.io/Muddakir/",
       "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Muddakir.apk"
