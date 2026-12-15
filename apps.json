@@ -76,7 +76,7 @@
       "c1": "#13724f",
       "c2": "#1fc186",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Wasbir-Nafsak/main/athar-icon.png?v=3",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Wasbir-Nafsak/main/athar-icon.png?v=7",
       "tagline": {
         "en": "Online Quran halaqat with certified teachers",
         "fr": "Des halaqat de Coran en ligne avec des enseignants certifiés",
@@ -89,27 +89,30 @@
       },
       "changes": {
         "en": [
-          "Real accounts with Google or e-mail, synced online",
-          "New name واصبر نفسك (Al-Kahf 18:28)",
-          "Children’s profiles, age ranges, questions and resources in each halaqa",
-          "Profile picture, level and free time when you sign up"
+          "Live audio and video in the halaqa",
+          "Teacher’s shared files open for students",
+          "Closing screen with the kaffarat al-majlis dua when the teacher ends",
+          "Quick praise notes for the teacher (ma shaa Allah, barak Allahu fik…)",
+          "Weekly free-time planner, admin is also a teacher"
         ],
         "fr": [
-          "Vrais comptes Google ou e-mail, synchronisés en ligne",
-          "Nouveau nom واصبر نفسك (al-Kahf 18:28)",
-          "Profils enfants, tranches d’âge, questions et ressources dans chaque halaqa",
-          "Image de profil, niveau et temps libre à l’inscription"
+          "Audio et vidéo en direct dans la halaqa",
+          "Les fichiers partagés par l’enseignant s’ouvrent pour les élèves",
+          "Écran de clôture avec le du‘a kaffarat al-majlis quand l’enseignant termine",
+          "Notes d’encouragement rapides pour l’enseignant (ma shaa Allah, barak Allahu fik…)",
+          "Planning hebdomadaire du temps libre, l’admin est aussi enseignant"
         ],
         "ar": [
-          "حسابات حقيقية عبر Google أو البريد مع مزامنة عبر الإنترنت",
-          "الاسم الجديد: واصبر نفسك (الكهف ٢٨)",
-          "ملفات الأطفال، الفئات العمرية، الأسئلة والمصادر في كل حلقة",
-          "صورة الملف والمستوى وأوقات الفراغ عند التسجيل"
+          "صوت وصورة مباشران في الحلقة",
+          "الملفات التي يشاركها المعلّم تُفتح للطلاب",
+          "شاشة ختام مع دعاء كفارة المجلس عند إنهاء المعلّم للحلقة",
+          "عبارات تشجيع سريعة للمعلّم (ما شاء الله، بارك الله فيك…)",
+          "مخطط أسبوعي لأوقات الفراغ، والمشرف معلّم أيضًا"
         ]
       },
       "version": "1.1",
-      "versionCode": 3,
-      "size": 13.1,
+      "versionCode": 7,
+      "size": 13.2,
       "updated": "2026-12-14",
       "package": "com.wasbirnafsak.app",
       "web": "https://samahfarez.github.io/Wasbir-Nafsak/",
