@@ -14,7 +14,7 @@
       "c1": "#8A5CDB",
       "c2": "#F4A9C8",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=123",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=125",
       "tagline": {
         "en": "Memorize the Quran, revise it, and remember Allah",
         "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
@@ -27,43 +27,31 @@
       },
       "changes": {
         "en": [
-          "Revise a part of a surah: a hizb, half a hizb, a rubʿ or a thumun (Warsh), and continue next time where you stopped",
-          "Your daily wird in Today's list, with the pages you read",
-          "Scroll view without Arabic: easier to read, tap an ayah, text size",
-          "Backup note: open the file in فاصبر نفسك to bring your hifz there",
-          "Start page: divide the surah and pick neighbouring hizb, half hizb, rubʿ or thumun to memorize or revise",
-          "Prayer times set automatically from the nearest mosque, with directions to it",
-          "New Recite mode: read anywhere, the app finds your place, follows you and marks mistakes",
-          "Revise: say where you stopped, +5 min, recite from memory resumes where you left",
-          "Listen: continue where you left off, cleaner player"
+          "Two pages like a real mushaf on tablets and laptops",
+          "Facing page: meaning and phonetics next to the Arabic page",
+          "Revision quiz like a teacher: start of ayah, continue from, middle",
+          "No dhikr pop-ups in the mushaf, adhkar or while memorizing",
+          "Cleaner Listen page and better layout on big screens"
         ],
         "fr": [
-          "Réviser une partie d'une sourate : un hizb, un demi-hizb, un rubʿ ou un thumun (Warsh), et reprendre la prochaine fois là où vous vous êtes arrêté",
-          "Votre wird du jour dans la liste d'aujourd'hui, avec les pages lues",
-          "Vue défilante sans arabe : plus lisible, toucher un verset, taille du texte",
-          "Sauvegarde : ouvrez le fichier dans فاصبر نفسك pour y importer votre hifz",
-          "Page Démarrer : divisez la sourate et choisissez des hizb, demi-hizb, rubʿ ou thumun voisins à mémoriser ou réviser",
-          "Horaires de prière réglés automatiquement sur la mosquée la plus proche, avec l'itinéraire",
-          "Nouveau mode Réciter : lisez n'importe où, l'app trouve l'endroit, vous suit et marque les erreurs",
-          "Réviser : indiquez où vous vous êtes arrêté, +5 min, la récitation de mémoire reprend où vous étiez",
-          "Écouter : reprendre là où vous étiez, lecteur plus simple"
+          "Deux pages comme un vrai mushaf sur tablette et ordinateur",
+          "Page en face : sens et phonétique à côté de la page arabe",
+          "Quiz de révision comme un enseignant : début du verset, continuer après, milieu",
+          "Plus de bulles de dhikr dans le mushaf, les adhkar ou pendant la mémorisation",
+          "Page Écouter plus claire et meilleur affichage sur grand écran"
         ],
         "ar": [
-          "مراجعة جزء من السورة: حزب أو نصف حزب أو ربع أو ثُمن (ورش)، ومتابعة المراجعة من حيث توقفت",
-          "وردك اليومي في قائمة اليوم مع عدد الصفحات التي قرأتها",
-          "تحسين عرض التمرير لغير الناطقين بالعربية",
-          "النسخة الاحتياطية: افتح الملف في «فاصبر نفسك» لنقل حفظك إليه",
-          "صفحة البدء: قسّم السورة واختر أحزابًا أو أنصافًا أو أرباعًا أو أثمانًا متجاورة للحفظ أو المراجعة",
-          "مواقيت الصلاة تُضبط تلقائيًا على أقرب مسجد، مع الطريق إليه",
-          "وضع التلاوة الجديد: اقرأ من أي موضع، يجد التطبيق مكانك ويتابعك ويلوّن الأخطاء",
-          "المراجعة: حدّد أين توقفت، +٥ دقائق، والتسميع يكمل من حيث توقفت",
-          "الاستماع: تابع من حيث توقفت، ومشغّل أبسط"
+          "صفحتان كالمصحف على اللوحي والحاسوب",
+          "الصفحة المقابلة: المعنى والنطق بجانب الصفحة العربية",
+          "اختبار المراجعة كالمعلّم: بداية الآية، أكمل من، الوسط",
+          "لا فقاعات ذكر في المصحف والأذكار وأثناء الحفظ",
+          "صفحة استماع أوضح وعرض أفضل على الشاشات الكبيرة"
         ]
       },
-      "version": "5.4",
-      "versionCode": 123,
+      "version": "5.5",
+      "versionCode": 125,
       "size": 23.7,
-      "updated": "2026-12-14",
+      "updated": "2026-12-18",
       "package": "com.hifzjourney.app",
       "web": "https://samahfarez.github.io/Muddakir/",
       "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Muddakir.apk"
@@ -76,7 +64,7 @@
       "c1": "#13724f",
       "c2": "#1fc186",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Wasbir-Nafsak/main/athar-icon.png?v=7",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Wasbir-Nafsak/main/athar-icon.png?v=9",
       "tagline": {
         "en": "Online Quran halaqat with certified teachers",
         "fr": "Des halaqat de Coran en ligne avec des enseignants certifiés",
@@ -89,31 +77,28 @@
       },
       "changes": {
         "en": [
-          "Live audio and video in the halaqa",
-          "Teacher’s shared files open for students",
-          "Closing screen with the kaffarat al-majlis dua when the teacher ends",
-          "Quick praise notes for the teacher (ma shaa Allah, barak Allahu fik…)",
-          "Weekly free-time planner, admin is also a teacher"
+          "Full screen call view: pin anyone big, others at the bottom or side, grid view",
+          "Teacher can show one person big for everyone",
+          "Reactions (ما شاء الله، آمين…), flip camera, recitation mode without noise filter",
+          "Talking glow from the real voice, connection bars, screen stays on, clearer sound"
         ],
         "fr": [
-          "Audio et vidéo en direct dans la halaqa",
-          "Les fichiers partagés par l’enseignant s’ouvrent pour les élèves",
-          "Écran de clôture avec le du‘a kaffarat al-majlis quand l’enseignant termine",
-          "Notes d’encouragement rapides pour l’enseignant (ma shaa Allah, barak Allahu fik…)",
-          "Planning hebdomadaire du temps libre, l’admin est aussi enseignant"
+          "Appel en plein écran : épinglez qui vous voulez, les autres en bas ou sur le côté, vue grille",
+          "L’enseignant peut afficher une personne en grand pour tous",
+          "Réactions (ما شاء الله، آمين…), caméra avant/arrière, mode récitation sans filtre",
+          "Halo de la vraie voix, qualité de connexion, écran toujours allumé, son plus clair"
         ],
         "ar": [
-          "صوت وصورة مباشران في الحلقة",
-          "الملفات التي يشاركها المعلّم تُفتح للطلاب",
-          "شاشة ختام مع دعاء كفارة المجلس عند إنهاء المعلّم للحلقة",
-          "عبارات تشجيع سريعة للمعلّم (ما شاء الله، بارك الله فيك…)",
-          "مخطط أسبوعي لأوقات الفراغ، والمشرف معلّم أيضًا"
+          "عرض المكالمة بملء الشاشة: ثبّت أي شخص بحجم كبير والبقية في الأسفل أو الجانب، وعرض الشبكة",
+          "يمكن للمعلّم عرض شخص بحجم كبير للجميع",
+          "تفاعلات (ما شاء الله، آمين…)، تبديل الكاميرا، وضع التلاوة بدون مرشّح ضوضاء",
+          "توهّج حسب الصوت الحقيقي، مؤشّر جودة الاتصال، الشاشة تبقى مضاءة، صوت أوضح"
         ]
       },
-      "version": "1.1",
-      "versionCode": 7,
+      "version": "1.3",
+      "versionCode": 9,
       "size": 13.2,
-      "updated": "2026-12-14",
+      "updated": "2026-12-18",
       "package": "com.wasbirnafsak.app",
       "web": "https://samahfarez.github.io/Wasbir-Nafsak/",
       "apk": "https://github.com/SamahFarez/Wasbir-Nafsak/releases/latest/download/Wasbir-Nafsak.apk"
