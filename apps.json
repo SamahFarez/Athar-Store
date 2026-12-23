@@ -14,7 +14,7 @@
       "c1": "#13724f",
       "c2": "#1fc186",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Wasbir-Nafsak/main/athar-icon.png?v=11",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Wasbir-Nafsak/main/athar-icon.png?v=12",
       "tagline": {
         "en": "Online Quran halaqat with certified teachers",
         "fr": "Des halaqat de Coran en ligne avec des enseignants certifiés",
@@ -40,9 +40,9 @@
         ]
       },
       "version": "1.6",
-      "versionCode": 11,
+      "versionCode": 12,
       "size": 13.2,
-      "updated": "2026-12-22",
+      "updated": "2026-12-23",
       "package": "com.wasbirnafsak.app",
       "web": "https://samahfarez.github.io/Wasbir-Nafsak/",
       "apk": "https://github.com/SamahFarez/Wasbir-Nafsak/releases/latest/download/Wasbir-Nafsak.apk"
