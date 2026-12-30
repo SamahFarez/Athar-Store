@@ -14,7 +14,7 @@
       "c1": "#F3D27A",
       "c2": "#0A1633",
       "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Fastabiq/main/athar-icon.png?v=31",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Fastabiq/main/athar-icon.png?v=32",
       "tagline": {
         "en": "Race to good deeds with your friends",
         "fr": "Rivalisez de bonnes actions entre amis",
@@ -46,9 +46,9 @@
         ]
       },
       "version": "1.1",
-      "versionCode": 31,
+      "versionCode": 32,
       "size": 10.5,
-      "updated": "2026-12-27",
+      "updated": "2026-12-30",
       "package": "com.fastabiqu.app",
       "web": "https://samahfarez.github.io/Fastabiq/",
       "apk": "https://github.com/SamahFarez/Fastabiq/releases/latest/download/Fastabiq.apk"
