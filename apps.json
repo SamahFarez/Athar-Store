@@ -7,6 +7,56 @@
   },
   "apps": [
     {
+      "id": "muddakir",
+      "name": "Muddakir",
+      "nameAr": "مُدَّكِر",
+      "cat": "quran",
+      "c1": "#8A5CDB",
+      "c2": "#F4A9C8",
+      "glyph": "",
+      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=152",
+      "tagline": {
+        "en": "Memorize the Quran, revise it, and remember Allah",
+        "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
+        "ar": "احفظ القرآن وراجعه واذكر الله"
+      },
+      "desc": {
+        "en": "Track your Quran memorization with a heart that fills with light and 114 surahs to colour in. Listen and repeat after your favourite reciter with the mushaf page and tafsir, revise with a daily plan, and keep authentic adhkar with gentle reminders.",
+        "fr": "Suivez votre mémorisation du Coran avec un cœur qui se remplit de lumière et 114 sourates à colorier. Écoutez et répétez après votre récitant préféré avec la page du mushaf et le tafsir, révisez avec un plan quotidien, et gardez des adhkar authentiques avec de doux rappels.",
+        "ar": "تابع حفظك للقرآن بقلب يمتلئ نورًا و١١٤ سورة تلوّنها. استمع وردّد خلف قارئك المفضل مع صفحة المصحف والتفسير، وراجع بخطة يومية، وحافظ على الأذكار الصحيحة مع تذكيرات لطيفة."
+      },
+      "changes": {
+        "en": [
+          "Sign in with Google to keep your data on all your devices (phone, tablet, website)",
+          "Reading your wird or any Quran page now counts: no more “Don't leave your Quran” warning",
+          "Sign in with Google on the first screen to get your data back on a new phone",
+          "Google account now required: your current data is saved to it and found on every device",
+          "Bigger, cleaner layout on tablets and computers; fixed the odd dark box on the website"
+        ],
+        "fr": [
+          "Connexion avec Google pour retrouver vos données sur tous vos appareils (téléphone, tablette, site)",
+          "Lire votre wird ou une page du Coran compte maintenant : plus d'alerte « N'abandonnez pas votre Coran »",
+          "Connexion Google dès le premier écran pour retrouver vos données sur un nouveau téléphone",
+          "Compte Google maintenant obligatoire : vos données actuelles y sont gardées et retrouvées sur chaque appareil",
+          "Affichage plus grand et plus propre sur tablette et ordinateur ; corrigé le cadre sombre bizarre sur le site"
+        ],
+        "ar": [
+          "الدخول بحساب Google لتبقى بياناتك على كل أجهزتك (الهاتف واللوحي والموقع)",
+          "قراءة وردك أو أي صفحة من المصحف تُحتسب الآن: لا تنبيه «لا تهجر قرآنك»",
+          "الدخول بحساب Google من الشاشة الأولى لاسترجاع بياناتك على هاتف جديد",
+          "حساب Google صار إلزاميًا: تُحفظ فيه بياناتك الحالية وتجدها على كل جهاز",
+          "عرض أكبر وأوضح على اللوحي والحاسوب، وإصلاح الإطار الداكن الغريب في الموقع"
+        ]
+      },
+      "version": "5.7",
+      "versionCode": 152,
+      "size": 25.3,
+      "updated": "2027-01-01",
+      "package": "com.hifzjourney.app",
+      "web": "https://samahfarez.github.io/Muddakir/",
+      "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Muddakir.apk"
+    },
+    {
       "id": "fastabiqu-alkhayrat",
       "name": "Fastabiqu Al-Khayrat",
       "nameAr": "فاستبقوا الخيرات",
@@ -93,56 +143,6 @@
       "package": "com.wasbirnafsak.app",
       "web": "https://samahfarez.github.io/Wasbir-Nafsak/",
       "apk": "https://github.com/SamahFarez/Wasbir-Nafsak/releases/latest/download/Wasbir-Nafsak.apk"
-    },
-    {
-      "id": "muddakir",
-      "name": "Muddakir",
-      "nameAr": "مُدَّكِر",
-      "cat": "quran",
-      "c1": "#8A5CDB",
-      "c2": "#F4A9C8",
-      "glyph": "",
-      "icon": "https://raw.githubusercontent.com/SamahFarez/Muddakir/main/athar-icon.png?v=125",
-      "tagline": {
-        "en": "Memorize the Quran, revise it, and remember Allah",
-        "fr": "Mémorisez le Coran, révisez-le et souvenez-vous d'Allah",
-        "ar": "احفظ القرآن وراجعه واذكر الله"
-      },
-      "desc": {
-        "en": "Track your Quran memorization with a heart that fills with light and 114 surahs to colour in. Listen and repeat after your favourite reciter with the mushaf page and tafsir, revise with a daily plan, and keep authentic adhkar with gentle reminders.",
-        "fr": "Suivez votre mémorisation du Coran avec un cœur qui se remplit de lumière et 114 sourates à colorier. Écoutez et répétez après votre récitant préféré avec la page du mushaf et le tafsir, révisez avec un plan quotidien, et gardez des adhkar authentiques avec de doux rappels.",
-        "ar": "تابع حفظك للقرآن بقلب يمتلئ نورًا و١١٤ سورة تلوّنها. استمع وردّد خلف قارئك المفضل مع صفحة المصحف والتفسير، وراجع بخطة يومية، وحافظ على الأذكار الصحيحة مع تذكيرات لطيفة."
-      },
-      "changes": {
-        "en": [
-          "Two pages like a real mushaf on tablets and laptops",
-          "Facing page: meaning and phonetics next to the Arabic page",
-          "Revision quiz like a teacher: start of ayah, continue from, middle",
-          "No dhikr pop-ups in the mushaf, adhkar or while memorizing",
-          "Cleaner Listen page and better layout on big screens"
-        ],
-        "fr": [
-          "Deux pages comme un vrai mushaf sur tablette et ordinateur",
-          "Page en face : sens et phonétique à côté de la page arabe",
-          "Quiz de révision comme un enseignant : début du verset, continuer après, milieu",
-          "Plus de bulles de dhikr dans le mushaf, les adhkar ou pendant la mémorisation",
-          "Page Écouter plus claire et meilleur affichage sur grand écran"
-        ],
-        "ar": [
-          "صفحتان كالمصحف على اللوحي والحاسوب",
-          "الصفحة المقابلة: المعنى والنطق بجانب الصفحة العربية",
-          "اختبار المراجعة كالمعلّم: بداية الآية، أكمل من، الوسط",
-          "لا فقاعات ذكر في المصحف والأذكار وأثناء الحفظ",
-          "صفحة استماع أوضح وعرض أفضل على الشاشات الكبيرة"
-        ]
-      },
-      "version": "5.5",
-      "versionCode": 125,
-      "size": 23.7,
-      "updated": "2026-12-18",
-      "package": "com.hifzjourney.app",
-      "web": "https://samahfarez.github.io/Muddakir/",
-      "apk": "https://github.com/SamahFarez/Muddakir/releases/latest/download/Muddakir.apk"
     },
     {
       "id": "my-week",
